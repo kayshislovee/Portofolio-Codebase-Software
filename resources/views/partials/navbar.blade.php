@@ -4,8 +4,7 @@
 <header class="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur">
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <a href="{{ route('home') }}#home" class="flex items-center gap-3">
-            <span class="flex h-9 w-9 items-center justify-center rounded-md border border-gray-300 bg-gray-100 text-xs font-bold">Logo</span>
-            <span class="font-semibold">{{ config('company.name') }}</span>
+            <img src="{{ asset('images/logoCodebase.png') }}" alt="Codebase" class="h-10 w-auto object-contain">
         </a>
 
         <ul class="hidden items-center gap-6 text-sm font-semibold md:flex">

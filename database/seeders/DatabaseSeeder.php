@@ -78,17 +78,17 @@ class DatabaseSeeder extends Seeder
     'app_store_url' => null,
     'play_store_url' => null,
 
-    'image' => 'images/products/hiragana-neko.jpg',
+    'image' => 'images/products/hiragananeko.png',
 
     'gallery' => [
-        'images/products/hiragana-neko-1.jpg',
-        'images/products/hiragana-neko-2.jpg',
+        'images/products/hiragananeko.png',
+        'images/products/hiragananeko.png',
     ],
 
     'screenshots' => [
-        'images/products/hiragana-neko-shot-1.jpg',
-        'images/products/hiragana-neko-shot-2.jpg',
-        'images/products/hiragana-neko-shot-3.jpg',
+        'images/products/hiragananeko.png',
+        'images/products/hiragananeko.png',
+        'images/products/hiragananeko.png',
     ],
 
     'video_url' => null,
@@ -124,17 +124,17 @@ class DatabaseSeeder extends Seeder
     'app_store_url' => null,
     'play_store_url' => null,
 
-    'image' => 'images/products/melajah.png',
+    'image' => 'images/products/melajah.webp',
 
     'gallery' => [
-        'images/products/melajah-1.png',
-        'images/products/melajah-2.png',
+        'images/products/melajah.webp',
+        'images/products/melajah.webp',
     ],
 
     'screenshots' => [
-        'images/products/melajah-shot-1.png',
-        'images/products/melajah-shot-2.png',
-        'images/products/melajah-shot-3.png',
+        'images/products/melajah.webp',
+        'images/products/melajah.webp',
+        'images/products/melajah.webp',
     ],
 
     'video_url' => null,
@@ -170,17 +170,17 @@ class DatabaseSeeder extends Seeder
     'app_store_url' => null,
     'play_store_url' => null,
 
-    'image' => 'images/products/trisandya.png',
+    'image' => 'images/products/trisandya.webp',
 
     'gallery' => [
-        'images/products/trisandya-1.png',
-        'images/products/trisandya-2.png',
+        'images/products/trisandya.webp',
+        'images/products/trisandya.webp',
     ],
 
     'screenshots' => [
-        'images/products/trisandya-shot-1.png',
-        'images/products/trisandya-shot-2.png',
-        'images/products/trisandya-shot-3.png',
+        'images/products/trisandya.webp',
+        'images/products/trisandya.webp',
+        'images/products/trisandya.webp',
     ],
 
     'video_url' => null,
@@ -222,18 +222,21 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
     'app_store_url' => null,
     'play_store_url' => null,
 
-    'image' => 'images/products/absenyuk.png',
+    'image' => 'images/absenyuk/absenyuk1.webp',
 
     'gallery' => [
-        'images/products/absenyuk-1.png',
-        'images/products/absenyuk-2.png',
+        'images/absenyuk/absenyuk1.webp',
+        'images/absenyuk/absenyuk2.webp',
+        'images/absenyuk/absenyuk3.webp',
+        'images/absenyuk/absenyuk4.webp',
     ],
 
     'screenshots' => [
-        'images/products/absenyuk-shot-1.png',
-        'images/products/absenyuk-shot-2.png',
-        'images/products/absenyuk-shot-3.png',
-        'images/products/absenyuk-shot-4.png',
+        'images/absenyuk/absenyuk1.webp',
+        'images/absenyuk/absenyuk2.webp',
+        'images/absenyuk/absenyuk3.webp',
+        'images/absenyuk/absenyuk4.webp',
+        'images/absenyuk/absenyuk5.webp',
     ],
 
     'video_url' => null,
@@ -270,18 +273,18 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
     'app_store_url' => null,
     'play_store_url' => null,
 
-    'image' => 'images/products/natya-membership.png',
+    'image' => 'images/products/natya.png',
 
     'gallery' => [
-        'images/products/natya-membership-1.png',
-        'images/products/natya-membership-2.png',
+        'images/products/natya.png',
+        'images/products/natya.png',
     ],
 
     'screenshots' => [
-        'images/products/natya-membership-shot-1.png',
-        'images/products/natya-membership-shot-2.png',
-        'images/products/natya-membership-shot-3.png',
-        'images/products/natya-membership-shot-4.png',
+        'images/products/natya.png',
+        'images/products/natya.png',
+        'images/products/natya.png',
+        'images/products/natya.png',
     ],
 
     'video_url' => null,
@@ -340,17 +343,32 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
             );
         }
 
+        Product::whereNotIn('slug', array_column($items, 'slug'))->delete();
+
         Partner::whereIn('name', [
             'Mitra Satu',
             'Mitra Dua',
             'Mitra Tiga',
             'Mitra Empat',
             'Mitra Lima',
+            'Mitra Enam',
+            'Mitra Tujuh',
+            'Mitra Delapan',
+            'Mitra Sembilan',
+            'Mitra Sepuluh',
         ])->delete();
 
         Partner::updateOrCreate(['name' => 'Cocomart'], [
             'logo' => 'images/partners/cocogroup.png',
             'info' => 'Minimarket',
         ]);
+
+        // Slot mitra tambahan (logo/info boleh kosong untuk diisi kemudian)
+        foreach (['Mitra Enam', 'Mitra Tujuh', 'Mitra Delapan', 'Mitra Sembilan', 'Mitra Sepuluh'] as $name) {
+            Partner::updateOrCreate(['name' => $name], [
+                'logo' => null,
+                'info' => null,
+            ]);
+        }
     }
 }
