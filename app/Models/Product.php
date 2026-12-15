@@ -14,14 +14,16 @@ class Product extends Model
         'slug', 'name', 'category', 'genre', 'short_description', 'description',
         'price', 'platforms', 'status', 'website_url', 'demo_url',
         'app_store_url', 'play_store_url', 'image', 'gallery', 'features',
-        'video_url', 'screenshots',
+        'video_url', 'screenshots', 'feature_icons', 'technologies',
     ];
 
     protected $casts = [
         'platforms' => 'array',
         'gallery' => 'array',
-        'features' => 'array',
         'screenshots' => 'array',
+        'features' => 'array',
+        'feature_icons' => 'array',
+        'technologies' => 'array',
         'price' => 'integer',
     ];
 
