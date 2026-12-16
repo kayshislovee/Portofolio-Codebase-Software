@@ -26,10 +26,8 @@
             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </a>
 
-        @if ($product->app_store_url || $product->play_store_url)
-            <div class="mt-2.5">
-                @include('partials.store-badges', ['product' => $product])
-            </div>
-        @endif
+        <div class="mt-2.5">
+            @include('partials.store-badges', ['product' => $product])
+        </div>
     </div>
 </article>

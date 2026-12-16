@@ -14,25 +14,15 @@
         </a>
     @endif
 
-    @if ($product->play_store_url)
-        <a href="{{ $product->play_store_url }}" target="_blank" rel="noopener"
-           aria-label="Dapatkan di Google Play"
-           class="flex min-w-0 flex-1 items-center gap-2 rounded-md bg-ink px-2.5 py-2 text-white transition-colors hover:bg-slate-700">
-            <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                <defs>
-                    <linearGradient id="play-{{ $product->slug }}" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0" stop-color="#34a853"/>
-                        <stop offset="0.45" stop-color="#fbbc04"/>
-                        <stop offset="0.75" stop-color="#ea4335"/>
-                        <stop offset="1" stop-color="#4285f4"/>
-                    </linearGradient>
-                </defs>
-                <path fill="url(#play-{{ $product->slug }})" d="M4.2 2.6L14 12 4.2 21.4c-.5-.5-.7-1.2-.7-2V4.6c0-.8.2-1.5.7-2z"/>
-            </svg>
-            <span class="min-w-0 text-left leading-tight">
-                <span class="block text-[9px] font-normal text-slate-200">GET IT ON</span>
-                <span class="block truncate text-sm font-semibold">Google Play</span>
-            </span>
-        </a>
-    @endif
+    {{-- Google Play tetap tampil walau link belum diisi: arahkan ke pencarian --}}
+    <a href="{{ $product->play_store_url ?: 'https://play.google.com/store/search?q='.rawurlencode($product->name).'&c=apps' }}"
+       target="_blank" rel="noopener"
+       aria-label="Dapatkan di Google Play"
+       class="flex min-w-0 flex-1 items-center gap-2 rounded-md bg-ink px-2.5 py-2 text-white transition-colors hover:bg-slate-700">
+        <img src="{{ asset('images/playstore.png') }}" alt="" class="h-6 w-6 shrink-0 object-contain">
+        <span class="min-w-0 text-left leading-tight">
+            <span class="block text-[9px] font-normal text-slate-200">GET IT ON</span>
+            <span class="block truncate text-sm font-semibold">Google Play</span>
+        </span>
+    </a>
 </div>
