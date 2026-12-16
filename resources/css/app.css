@@ -60,17 +60,19 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 /* Galeri dokumentasi: lebar tetap, tinggi mengikuti gambar */
 .doc-frame {
     border: 1px solid #dbeafe;
-    border-radius: 0.6rem;
-    background: #fff;
+    border-radius: 0.75rem;
+    background: #f8fafc;
     overflow: hidden;
     transition: border-color 0.25s ease;
 }
 .doc-frame:hover { border-color: #93c5fd; }
-.doc-slide { width: 260px; flex: 0 0 auto; }
-@media (min-width: 640px) { .doc-slide { width: 320px; } }
+/* Ukuran seragam ala screenshot Play Store, gambar tetap utuh di dalamnya */
+.doc-slide { width: 180px; height: 360px; flex: 0 0 auto; }
+@media (min-width: 640px) { .doc-slide { width: 200px; height: 380px; } }
 
 .doc-track {
     display: flex;
+    align-items: flex-start;
     overflow-x: auto;
     scrollbar-width: none;
     cursor: grab;
@@ -78,7 +80,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 }
 .doc-track::-webkit-scrollbar { display: none; }
 .doc-track.is-dragging { cursor: grabbing; scroll-behavior: auto; }
-.doc-track img { display: block; width: 100%; height: auto; object-fit: contain; }
+.doc-track img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
 .gallery-thumb { transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
 .gallery-thumb:hover { transform: translateY(-2px); border-color: #93c5fd; }
