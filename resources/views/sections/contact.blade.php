@@ -7,10 +7,6 @@
             <div>
                 <h2 class="text-3xl font-bold tracking-tight">Mari bekerja sama</h2>
                 <p class="mt-1 text-slate-600">Ajakan menggunakan produk atau menjadi mitra.</p>
-                <p class="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
-                    <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.1-7-11a7 7 0 1114 0c0 5.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                    {{ config('company.address') }}
-                </p>
             </div>
         </div>
 

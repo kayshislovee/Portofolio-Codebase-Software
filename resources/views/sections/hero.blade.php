@@ -19,13 +19,9 @@
     </div>
 
     <div class="reveal reveal-d1">
-        <div class="dot-grid relative flex aspect-[4/3] items-center justify-center rounded-lg border border-blue-100 bg-blue-50/60">
-            <div class="animate-float flex flex-col items-center gap-2 rounded-md border border-blue-100 bg-white px-5 py-4 text-center shadow-sm">
-                <span class="icon-tile">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5A1.5 1.5 0 015.5 5h13A1.5 1.5 0 0120 6.5v11a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5v-11z"/><path d="M9 12h6M12 9v6"/></svg>
-                </span>
-                <p class="text-[11px] font-semibold uppercase tracking-widest text-blue-400">Preview</p>
-                <p class="text-sm font-semibold text-slate-700">Ilustrasi produk digital</p>
+        <div class="dot-grid relative flex aspect-[4/3] items-center justify-center rounded-lg border border-blue-100 bg-blue-50/60 p-6">
+            <div class="animate-float flex max-w-full items-center justify-center rounded-md border border-blue-100 bg-white px-6 py-8 shadow-sm sm:px-10">
+                <img src="{{ asset('images/logoCodebase.png') }}" alt="Codebase Digital Solutions" class="h-16 w-auto max-w-full object-contain sm:h-24">
             </div>
             <span class="absolute bottom-3 left-3 h-2 w-2 rounded-full bg-brand" aria-hidden="true"></span>
         </div>

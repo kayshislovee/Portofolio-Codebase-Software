@@ -1,13 +1,8 @@
 <section id="about" class="border-y border-blue-100 bg-blue-50/50 py-16">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-[1fr_1.4fr]">
         <div class="reveal">
-            <div class="dot-grid flex aspect-[4/3] items-center justify-center rounded-lg border border-blue-100 bg-white">
-                <div class="flex flex-col items-center gap-2 rounded-md border border-blue-100 bg-white px-4 py-3 text-center shadow-sm">
-                    <span class="icon-tile">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11a3 3 0 100-6 3 3 0 000 6zM2 20a6 6 0 0112 0M16 11a3 3 0 100-6M18 20a6 6 0 00-3-5.2"/></svg>
-                    </span>
-                    <span class="text-xs font-semibold text-slate-600">Foto / ilustrasi tim</span>
-                </div>
+            <div class="overflow-hidden rounded-lg border border-blue-100 bg-white">
+                <img src="{{ asset('images/tentang.webp') }}" alt="Tim Codebase Digital Solutions" class="aspect-[4/3] w-full object-cover">
             </div>
         </div>
         <div>
