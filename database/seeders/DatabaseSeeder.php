@@ -14,14 +14,14 @@ class DatabaseSeeder extends Seeder
             // CASE download: sudah jalan, berbentuk aplikasi
          
 [
-    'slug' => 'hantudex',
-    'name' => 'HantuDex: Tangkap dan Adu Hantu',
+    'slug' => 'hantugo',
+    'name' => 'HantuGo: Tangkap dan Adu Hantu',
     'category' => 'mobile-app',
     'genre' => 'Mobile Game',
 
     'short_description' => 'Game petualangan berbasis AR untuk menangkap, mengoleksi, mempelajari, dan mengadu hantu dari mitologi serta cerita rakyat Nusantara.',
 
-    'description' => "Jelajahi Mitos Lokal, Tangkap Hantu, dan Jadilah Pemburu Terkuat! HantuDex adalah game petualangan berbasis lokasi yang mengangkat kekayaan mitologi dan cerita rakyat Indonesia ke dalam pengalaman bermain modern. Dengan teknologi Augmented Reality (AR) dan GPS, pemain dapat menjelajahi dunia nyata untuk menemukan dan menangkap berbagai hantu khas Nusantara.\n\nKumpulkan ratusan jenis hantu melalui sistem Hantudex, pelajari asal-usul dan cerita di balik setiap hantu, serta tingkatkan kekuatan mereka melalui sistem evolusi. Tantang pemain lain dalam mode PvP (Player vs Player) menggunakan strategi dan kemampuan hantu yang telah dikumpulkan. Dilengkapi animasi 3D dengan karakter hantu khas Indonesia, HantuDex menghadirkan perpaduan eksplorasi, edukasi budaya, dan pertarungan yang seru.",
+    'description' => "Jelajahi Mitos Lokal, Tangkap Hantu, dan Jadilah Pemburu Terkuat! HantuGo adalah game petualangan berbasis lokasi yang mengangkat kekayaan mitologi dan cerita rakyat Indonesia ke dalam pengalaman bermain modern. Dengan teknologi Augmented Reality (AR) dan GPS, pemain dapat menjelajahi dunia nyata untuk menemukan dan menangkap berbagai hantu khas Nusantara.\n\nKumpulkan ratusan jenis hantu melalui sistem Hantugo, pelajari asal-usul dan cerita di balik setiap hantu, serta tingkatkan kekuatan mereka melalui sistem evolusi. Tantang pemain lain dalam mode PvP (Player vs Player) menggunakan strategi dan kemampuan hantu yang telah dikumpulkan. Dilengkapi animasi 3D dengan karakter hantu khas Indonesia, HantuGo menghadirkan perpaduan eksplorasi, edukasi budaya, dan pertarungan yang seru.",
 
     'price' => 100,
     'platforms' => ['android', 'ios'],
@@ -29,13 +29,13 @@ class DatabaseSeeder extends Seeder
 
     'website_url' => null,
     'demo_url' => null,
-    'app_store_url' => 'https://apps.apple.com/id/app/hantudex/id6471000001',
-    'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebase.hantudex',
+    'app_store_url' => null,
+    'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebasedigital.hantudex&pcampaignid=web_share',
 
-    'image' => 'images/products/hantudex.png',
+    'image' => 'images/products/hantugo.png',
 
     'gallery' => [
-        'images/products/hantudex.png',
+        'images/products/hantugo.png',
         'images/hantugo/dashboardhantugowebp.webp',
         'images/hantugo/gameplayhantugo.webp',
         'images/hantugo/karakterhantugo.webp',
@@ -52,7 +52,7 @@ class DatabaseSeeder extends Seeder
 
     'features' => [
         'Eksplorasi hantu menggunakan AR dan Radar GPS',
-        'Sistem Hantudex untuk mengoleksi dan mempelajari hantu Nusantara',
+        'Sistem Hantugo untuk mengoleksi dan mempelajari hantu Nusantara',
         'Mode pertarungan PvP antar pemain',
         'Sistem evolusi dan peningkatan kekuatan hantu',
         'Animasi 3D karakter hantu khas Indonesia',
@@ -78,8 +78,8 @@ class DatabaseSeeder extends Seeder
 
     'website_url' => null,
     'demo_url' => null,
-    'app_store_url' => 'https://apps.apple.com/id/app/hiragana-neko/id6471000002',
-    'play_store_url' => null,
+    'app_store_url' => null,
+    'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebasedigital.hiragana&pcampaignid=web_share',
 
     'image' => 'images/products/hiragananeko.png',
 
@@ -131,10 +131,10 @@ class DatabaseSeeder extends Seeder
 
     'website_url' => null,
     'demo_url' => null,
-    'app_store_url' => null,
-    'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebase.melajah',
+    'app_store_url' => 'https://apps.apple.com/id/app/melajah-bahasa-aksara-bali/id6837666758?l=id',
+    'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebasedigital.bahasabali&pcampaignid=web_share',
 
-    'image' => 'images/melajah/melajah.webp',
+    'image' => 'images/products/melajah.webp',
 
     'gallery' => [
         'images/melajah/melajah.webp',
@@ -182,8 +182,8 @@ class DatabaseSeeder extends Seeder
 
     'website_url' => null,
     'demo_url' => null,
-    'app_store_url' => 'https://apps.apple.com/id/app/trisandya/id6471000003',
-    'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebase.trisandya',
+    'app_store_url' => 'https://apps.apple.com/id/app/trisandhya-kalender-bali/id6820374083?l=id',
+    'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebasedigital.trisandhya&pcampaignid=web_share',
 
     'image' => 'images/products/trisandya.webp',
 
@@ -241,7 +241,7 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
     'app_store_url' => null,
     'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebase.absenyuk',
 
-    'image' => 'images/absenyuk/absenyuk1.webp',
+    'image' => 'images/products/absenyuk.png',
 
     'gallery' => [
         'images/absenyuk/absenyuk1.webp',
@@ -289,9 +289,8 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
 
     'website_url' => null,
     'demo_url' => null,
-    'app_store_url' => 'https://apps.apple.com/id/app/natya-membership/id6471000004',
-    'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebase.natyamembership',
-
+    'app_store_url' => 'https://apps.apple.com/id/app/natya-membership-app/id6711353392?l=id',
+    'play_store_url' => 'https://play.google.com/store/apps/details?id=com.natyahotel.membership&pcampaignid=web_share',
     'image' => 'images/products/natya.png',
 
     'gallery' => [
@@ -370,8 +369,8 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'status' => 'available',
                 'website_url' => null,
                 'demo_url' => null,
-                'app_store_url' => null,
-                'play_store_url' => null,
+                'app_store_url' => 'https://apps.apple.com/id/app/cococlub-membership/id6776946851?l=id',
+                'play_store_url' => 'https://play.google.com/store/apps/details?id=com.cocogroupbali.membership&pcampaignid=web_share',
                 'image' => 'images/products/CocoClub.png',
                 'gallery' => [
                     'images/cococlub/coco.webp',
@@ -415,8 +414,8 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'website_url' => null,
                 'demo_url' => null,
                 'app_store_url' => null,
-                'play_store_url' => null,
-                'image' => 'images/ljksite/ljk1.webp',
+                'play_store_url' => 'https://play.google.com/store/apps/details?id=id.ljk.monitor&pcampaignid=web_share',
+                'image' => 'images/products/ljkthumb.png',
                 'gallery' => [
                     'images/ljksite/ljk1.webp',
                     'images/ljksite/ljk2.webp',
@@ -457,8 +456,8 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'website_url' => null,
                 'demo_url' => null,
                 'app_store_url' => null,
-                'play_store_url' => null,
-                'image' => 'images/lokanusantara/loka1.webp',
+                'play_store_url' => 'https://play.google.com/store/apps/details?id=id.semotif.mobile&pcampaignid=web_share',
+                'image' => 'images/products/lokathumb.png',
                 'gallery' => [
                     'images/lokanusantara/loka1.webp',
                     'images/lokanusantara/loka2.webp',
@@ -498,8 +497,8 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'website_url' => null,
                 'demo_url' => null,
                 'app_store_url' => null,
-                'play_store_url' => null,
-                'image' => 'images/morsecode/morse1.webp',
+                'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebasedigital.morsecode&pcampaignid=web_share',
+                'image' => 'images/products/morsecode.png',
                 'gallery' => [
                     'images/morsecode/morse1.webp',
                     'images/morsecode/morse2.webp',
@@ -539,8 +538,8 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'website_url' => null,
                 'demo_url' => null,
                 'app_store_url' => null,
-                'play_store_url' => null,
-                'image' => 'images/sangahospital/sanga1.webp',
+                'play_store_url' => 'https://play.google.com/store/apps/details?id=com.booknpay.sangasangahospitality&pcampaignid=web_share',
+                'image' => 'images/products/sangasanga.png',
                 'gallery' => [
                     'images/sangahospital/sanga1.webp',
                     'images/sangahospital/sanga2.webp',
@@ -582,8 +581,8 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'website_url' => null,
                 'demo_url' => null,
                 'app_store_url' => null,
-                'play_store_url' => null,
-                'image' => 'images/satuabali/satuabali1.webp',
+                'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebasedigital.satuabali&pcampaignid=web_share',
+                'image' => 'images/products/satuabali.png',
                 'gallery' => [
                     'images/satuabali/satuabali1.webp',
                     'images/satuabali/satuabali2.webp',
@@ -622,8 +621,8 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'website_url' => null,
                 'demo_url' => null,
                 'app_store_url' => null,
-                'play_store_url' => null,
-                'image' => 'images/tarot/tarot1.webp',
+                'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebasedigital.tarotai&pcampaignid=web_share',
+                'image' => 'images/products/tarotai.png',
                 'gallery' => [
                     'images/tarot/tarot1.webp',
                     'images/tarot/tarot2.webp',
@@ -662,8 +661,8 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'website_url' => null,
                 'demo_url' => null,
                 'app_store_url' => null,
-                'play_store_url' => null,
-                'image' => 'images/tekatekisilang/tekateki1.webp',
+                'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebasedigital.ttsnusantara&pcampaignid=web_share',
+                'image' => 'images/products/ttnusantara.png',
                 'gallery' => [
                     'images/tekatekisilang/tekateki1.webp',
                     'images/tekatekisilang/tekateki2.webp',
@@ -711,18 +710,23 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
             'Mitra Delapan',
             'Mitra Sembilan',
             'Mitra Sepuluh',
+            'Trilogia Animasi',
         ])->delete();
 
-        Partner::updateOrCreate(['name' => 'Cocomart'], [
-            'logo' => 'images/partners/cocogroup.png',
-            'info' => 'Minimarket',
-        ]);
+        $partners = [
+            ['name' => 'Cocomart', 'logo' => 'images/partners/cocogroup.png', 'info' => 'Minimarket'],
+            ['name' => 'LJK', 'logo' => 'images/partners/ljklogo.png', 'info' => 'Konstruksi'],
+            ['name' => 'Natya Hotel', 'logo' => 'images/partners/natya.png', 'info' => 'Perhotelan'],
+            ['name' => 'Permata Biro Jasa', 'logo' => 'images/partners/permatabirojasa.png', 'info' => 'Biro jasa'],
+            ['name' => 'Sanga Sanga', 'logo' => 'images/partners/sangalogo.png', 'info' => 'Hospitality'],
+            ['name' => 'Semotif', 'logo' => 'images/partners/semotif.jpg', 'info' => 'Otomotif'],
+            ['name' => 'Trilogi Animasi', 'logo' => 'images/partners/trilogianimasi.png', 'info' => 'Studio animasi'],
+        ];
 
-        // Slot mitra tambahan (logo/info boleh kosong untuk diisi kemudian)
-        foreach (['Mitra Enam', 'Mitra Tujuh', 'Mitra Delapan', 'Mitra Sembilan', 'Mitra Sepuluh'] as $name) {
-            Partner::updateOrCreate(['name' => $name], [
-                'logo' => null,
-                'info' => null,
+        foreach ($partners as $partner) {
+            Partner::updateOrCreate(['name' => $partner['name']], [
+                'logo' => $partner['logo'],
+                'info' => $partner['info'],
             ]);
         }
     }

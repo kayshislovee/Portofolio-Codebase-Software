@@ -1,16 +1,14 @@
 <?php
 
 return [
-    'name' => env('COMPANY_NAME', 'Company'),
+    'name' => env('COMPANY_NAME', 'Codebase Digital Solutions'),
     'tagline' => env('COMPANY_TAGLINE', 'Solusi produk digital untuk bisnis Anda.'),
-    'email' => env('COMPANY_EMAIL', 'hello@company.com'),
+    'email' => env('COMPANY_EMAIL', 'codebasedigitalsolutions@gmail.com'),
     // Format internasional tanpa tanda +, contoh: 6281234567890
-    'whatsapp' => env('COMPANY_WHATSAPP', '6281234567890'),
-    'address' => env('COMPANY_ADDRESS', 'Jakarta, Indonesia'),
+    'whatsapp' => env('COMPANY_WHATSAPP', '6281353300571'),
+    'address' => env('COMPANY_ADDRESS', 'Jl. Kemuda No.6, Tonja, Denpasar Utara, Bali 80237'),
     'social' => [
-        'instagram' => env('COMPANY_INSTAGRAM', 'https://instagram.com'),
-        'linkedin' => env('COMPANY_LINKEDIN', 'https://linkedin.com'),
-        'youtube' => env('COMPANY_YOUTUBE', 'https://youtube.com'),
+        'instagram' => env('COMPANY_INSTAGRAM', 'https://www.instagram.com/codebasedigital'),
     ],
 
     // Filter platform (pill)

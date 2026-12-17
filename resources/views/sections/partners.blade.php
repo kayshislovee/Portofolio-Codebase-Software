@@ -11,17 +11,11 @@
         </div>
 
         @php
-            $partnerList = $partners->values();
-            $slots = 10; // slot mitra, boleh kosong
-            $items = [];
-            for ($i = 0; $i < $slots; $i++) {
-                $partner = $partnerList->get($i);
-                $items[] = [
-                    'name' => $partner && $partner->name ? $partner->name : 'Mitra',
-                    'logo' => $partner && $partner->logo ? $partner->logo : null,
-                    'info' => $partner && $partner->info ? $partner->info : 'Belum diisi',
-                ];
-            }
+            $items = $partners->values()->map(fn ($partner) => [
+                'name' => $partner->name,
+                'logo' => $partner->logo,
+                'info' => $partner->info ?: 'Mitra',
+            ])->all();
         @endphp
 
         {{-- Salinan kedua disembunyikan dari pembaca layar agar tidak ganda --}}

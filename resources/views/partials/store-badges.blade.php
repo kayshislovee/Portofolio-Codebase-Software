@@ -14,15 +14,16 @@
         </a>
     @endif
 
-    {{-- Google Play tetap tampil walau link belum diisi: arahkan ke pencarian --}}
-    <a href="{{ $product->play_store_url ?: 'https://play.google.com/store/search?q='.rawurlencode($product->name).'&c=apps' }}"
-       target="_blank" rel="noopener"
-       aria-label="Dapatkan di Google Play"
-       class="flex min-w-0 flex-1 items-center gap-2 rounded-md bg-ink px-2.5 py-2 text-white transition-colors hover:bg-slate-700">
-        <img src="{{ asset('images/playstore.png') }}" alt="" class="h-6 w-6 shrink-0 object-contain">
-        <span class="min-w-0 text-left leading-tight">
-            <span class="block text-[9px] font-normal text-slate-200">GET IT ON</span>
-            <span class="block truncate text-sm font-semibold">Google Play</span>
-        </span>
-    </a>
+    @if ($product->play_store_url)
+        <a href="{{ $product->play_store_url }}"
+           target="_blank" rel="noopener"
+           aria-label="Dapatkan di Google Play"
+           class="flex min-w-0 flex-1 items-center gap-2 rounded-md bg-ink px-2.5 py-2 text-white transition-colors hover:bg-slate-700">
+            <img src="{{ asset('images/playstore.png') }}" alt="" class="h-6 w-6 shrink-0 object-contain">
+            <span class="min-w-0 text-left leading-tight">
+                <span class="block text-[9px] font-normal text-slate-200">GET IT ON</span>
+                <span class="block truncate text-sm font-semibold">Google Play</span>
+            </span>
+        </a>
+    @endif
 </div>
