@@ -15,21 +15,21 @@
         </div>
 
         <div class="mt-8 grid gap-4 md:grid-cols-3">
-            <a href="mailto:{{ config('company.email') }}" class="lift reveal rounded-lg border border-blue-100 bg-white p-6 text-center hover:border-blue-400">
+            <a href="mailto:{{ config('company.email') }}" class="lift reveal min-w-0 rounded-lg border border-blue-100 bg-white p-6 text-center hover:border-blue-400">
                 <span class="icon-tile mx-auto">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 6l8 7 8-7"/></svg>
                 </span>
                 <p class="mt-3 text-sm text-slate-500">Email</p>
-                <p class="mt-1 font-semibold">{{ config('company.email') }}</p>
+                <p class="mt-1 break-all font-semibold">{{ config('company.email') }}</p>
             </a>
-            <a href="https://wa.me/{{ config('company.whatsapp') }}" target="_blank" rel="noopener" class="lift reveal reveal-d1 rounded-lg border border-blue-100 bg-white p-6 text-center hover:border-blue-400">
+            <a href="https://wa.me/{{ config('company.whatsapp') }}" target="_blank" rel="noopener" class="lift reveal reveal-d1 min-w-0 rounded-lg border border-blue-100 bg-white p-6 text-center hover:border-blue-400">
                 <span class="icon-tile mx-auto">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l3 2 2-1 2 4-2 2a12 12 0 006 6l2-2 4 2-1 3a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
                 </span>
                 <p class="mt-3 text-sm text-slate-500">WhatsApp</p>
                 <p class="mt-1 font-semibold">+{{ config('company.whatsapp') }}</p>
             </a>
-            <div class="lift reveal reveal-d2 rounded-lg border border-blue-100 bg-white p-6 text-center">
+            <div class="lift reveal reveal-d2 min-w-0 rounded-lg border border-blue-100 bg-white p-6 text-center">
                 <span class="icon-tile mx-auto">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg>
                 </span>

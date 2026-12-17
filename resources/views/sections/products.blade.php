@@ -28,7 +28,7 @@
         <span class="text-xs text-slate-400">Filter platform + kategori dapat dipakai bersamaan</span>
     </div>
 
-    <div id="product-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div id="product-grid" class="mt-8 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
         @foreach ($products as $product)
             @include('partials.product-card', ['product' => $product, 'delay' => ($loop->index % 4) * 70])
         @endforeach
