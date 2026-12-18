@@ -126,7 +126,7 @@ class DatabaseSeeder extends Seeder
     'description' => "Lestarikan Budaya, Kuasai Bahasa & Aksara Bali dengan Mudah. Melajah merupakan aplikasi pembelajaran digital yang hadir untuk melestarikan bahasa dan Aksara Bali di kalangan generasi muda. Dengan metode pembelajaran yang modern, interaktif, dan mudah diakses, Melajah menjadikan proses mempelajari bahasa serta warisan budaya Bali lebih menyenangkan dan relevan bagi masa depan.\n\nMelajah menyediakan modul pembelajaran komprehensif untuk mempercepat pemahaman pengguna. Mulai dari latihan menulis Aksara Bali secara langsung pada layar ponsel, kamus bahasa Bali interaktif dengan latihan pengucapan (pronunciation), hingga kuis dan tantangan yang membantu meningkatkan kemampuan. Dilengkapi fitur Progress Tracker, pengguna juga dapat memantau pencapaian dan perkembangan belajar setiap hari.",
 
     'price' => 100,
-    'platforms' => ['android'],
+    'platforms' => ['android', 'ios'],
     'status' => 'available',
 
     'website_url' => null,
@@ -284,7 +284,7 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
     'description' => "Natya Membership merupakan aplikasi loyalty dan membership berbasis mobile yang dikembangkan untuk seluruh tamu Natya Hotel Group di Bali. Aplikasi ini menjadi platform digital yang memungkinkan anggota menikmati berbagai keuntungan eksklusif, mulai dari melihat seluruh cabang Hotel Natya, menjelajahi restoran yang berada dalam jaringan Natya, hingga melakukan klaim voucher menginap secara langsung melalui aplikasi.\n\nDirancang untuk meningkatkan pengalaman tamu dan memperkuat loyalitas pelanggan, Natya Membership menghadirkan seluruh layanan membership dalam satu aplikasi yang modern, praktis, dan mudah digunakan.\n\nAplikasi ini dilengkapi sistem registrasi dan autentikasi pengguna, manajemen akun membership, direktori hotel dan restoran, sistem klaim voucher, serta berbagai benefit eksklusif bagi anggota. Pengguna juga dapat menjelajahi informasi properti, fasilitas, lokasi, menu restoran, dan berbagai penawaran menarik dari jaringan Natya Hotel.\n\nUntuk mendukung komunikasi dengan anggota, Natya Membership mengintegrasikan sistem push notification secara real-time yang digunakan untuk menyampaikan informasi promo terbaru, voucher, event hotel, dan pengumuman penting. Seluruh data membership, voucher, serta informasi hotel dikelola melalui sistem cloud database agar data dapat tersimpan dan tersinkronisasi secara real-time.\n\nDengan desain antarmuka yang elegan, navigasi intuitif, dan pengalaman mobile yang responsif, Natya Membership menjadi solusi digital untuk meningkatkan kualitas layanan hospitality sekaligus memperkuat hubungan jangka panjang antara Natya Hotel Group dan pelanggan.",
 
     'price' => 100,
-    'platforms' => ['android'],
+    'platforms' => ['android', 'ios'],
     'status' => 'available',
 
     'website_url' => null,
@@ -409,7 +409,7 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'short_description' => 'Aplikasi monitoring proyek konstruksi untuk absensi lokasi, laporan harian, dan pengajuan material.',
                 'description' => 'LJK Site Monitor adalah solusi digital untuk memantau pekerjaan proyek konstruksi secara terstruktur dan real-time. Tim lapangan dapat melakukan absensi berbasis GPS dengan verifikasi wajah, membuat laporan harian maupun mingguan lengkap dengan foto, serta mengajukan kebutuhan material dan melacak statusnya. Dashboard menampilkan jadwal presensi, jam kerja, dan menu aktivitas utama dalam satu tampilan, sehingga koordinasi antara pekerja lapangan dan pengelola proyek menjadi lebih cepat, transparan, dan akurat.',
                 'price' => 100,
-                'platforms' => ['web'],
+                'platforms' => ['web', 'android'],
                 'status' => 'available',
                 'website_url' => null,
                 'demo_url' => null,
@@ -528,12 +528,12 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
             [
                 'slug' => 'sanga-hospital',
                 'name' => 'Sanga Hospital',
-                'category' => 'corporate-website',
+                'category' => 'mobile-app',
                 'genre' => 'Hospital Website',
                 'short_description' => 'Aplikasi hospitality Sanga Sanga untuk menjelajahi villa, layanan wellness, dan reservasi.',
                 'description' => 'Aplikasi ini menghadirkan pengalaman digital untuk Sanga Sanga, mulai dari menjelajahi properti villa, kamar, layanan, restoran, penawaran khusus, hingga galeri foto. Pengguna dapat melihat paket menginap seperti Rejuvenation Through Silence, mengeksplorasi villa dengan private pool, mengetahui venue acara, serta menikmati layanan spa dan wellness. Navigasi yang sederhana dan visual yang elegan memudahkan tamu melakukan pemesanan villa maupun spa langsung dari aplikasi.',
                 'price' => 100,
-                'platforms' => ['web'],
+                'platforms' => ['web', 'android'],
                 'status' => 'available',
                 'website_url' => null,
                 'demo_url' => null,

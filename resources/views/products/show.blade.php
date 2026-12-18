@@ -6,7 +6,15 @@
     @php
         $gallery = $product->gallery ?: [];
         $shots = array_values($product->screenshots ?? []);
-        $thumbs = array_slice(array_merge($gallery, $shots), 0, 4);
+        // Gambar utama ikut jadi thumbnail pertama agar bisa kembali setelah berganti gambar
+        $thumbs = collect([$product->image])
+            ->merge($gallery)
+            ->merge($shots)
+            ->filter()
+            ->unique()
+            ->take(4)
+            ->values()
+            ->all();
         $features = $product->features ?: [];
     @endphp
 
@@ -56,11 +64,11 @@
             <p class="reveal reveal-d2 mt-3 text-slate-600">{{ $product->short_description }}</p>
             <p class="reveal reveal-d3 mt-6 text-2xl font-bold">{{ $product->formatted_price }}</p>
 
-            <div class="mt-5 flex flex-wrap gap-3">
+            <div class="mt-5 flex max-w-md flex-wrap gap-3">
                 @switch($product->cta_type)
                     @case(\App\Models\Product::CTA_ORDER)
                         <a href="{{ $product->whatsappLink('Halo, saya ingin memesan produk "'.$product->name.'".') }}"
-                           target="_blank" rel="noopener" class="btn btn-dark">
+                           target="_blank" rel="noopener" class="btn btn-dark w-full">
                             Pesan Produk
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
                         </a>
