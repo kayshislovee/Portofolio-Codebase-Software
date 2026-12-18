@@ -47,6 +47,16 @@ return [
             'report' => false,
         ],
 
+        // Root di public/ supaya path tetap sama dengan gambar lama: "images/..."
+        'public_root' => [
+            'driver' => 'local',
+            'root' => public_path(),
+            'url' => rtrim(env('APP_URL', 'http://localhost:8000'), '/'),
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
