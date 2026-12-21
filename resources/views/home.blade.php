@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', config('company.name').' — Produk Digital')
+@section('title', config('company.name').' — '.__('ui.meta.products'))
 
 @section('content')
     @include('sections.hero')

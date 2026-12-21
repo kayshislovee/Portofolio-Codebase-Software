@@ -34,7 +34,9 @@ class Product extends Model
 
     public function getCategoryLabelAttribute(): string
     {
-        return config('company.categories.'.$this->category, $this->category);
+        $key = 'ui.categories.'.$this->category;
+
+        return __($key) !== $key ? __($key) : config('company.categories.'.$this->category, $this->category);
     }
 
     public function getPlatformLabelsAttribute(): array
@@ -62,12 +64,18 @@ class Product extends Model
      */
     public function getCtaTypeAttribute(): string
     {
+        $platforms = $this->platforms ?? [];
+        $isApp = array_intersect($platforms, ['android', 'ios']) !== [];
+        $isWebOnly = in_array('web', $platforms, true) && ! $isApp;
+
+        // Produk web murni yang punya situs -> arahkan ke situsnya.
+        if ($isWebOnly && $this->website_url) {
+            return self::CTA_VISIT;
+        }
+
         if ($this->is_available) {
             return self::CTA_ORDER;
         }
-
-        $platforms = $this->platforms ?? [];
-        $isApp = array_intersect($platforms, ['android', 'ios']) !== [];
 
         // Produk hanya web -> kunjungi; punya android/ios -> download.
         // Jika multi-platform (web + app) dan ada link store, utamakan download.
@@ -80,7 +88,7 @@ class Product extends Model
 
     public function whatsappLink(?string $message = null): string
     {
-        $message ??= 'Halo, saya tertarik dengan produk "'.$this->name.'".';
+        $message ??= __('ui.whatsapp.default', ['name' => $this->name]);
 
         return 'https://wa.me/'.config('company.whatsapp').'?text='.rawurlencode($message);
     }

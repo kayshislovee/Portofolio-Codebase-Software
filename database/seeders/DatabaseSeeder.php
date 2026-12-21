@@ -24,7 +24,7 @@ class DatabaseSeeder extends Seeder
     'description' => "Jelajahi Mitos Lokal, Tangkap Hantu, dan Jadilah Pemburu Terkuat! HantuGo adalah game petualangan berbasis lokasi yang mengangkat kekayaan mitologi dan cerita rakyat Indonesia ke dalam pengalaman bermain modern. Dengan teknologi Augmented Reality (AR) dan GPS, pemain dapat menjelajahi dunia nyata untuk menemukan dan menangkap berbagai hantu khas Nusantara.\n\nKumpulkan ratusan jenis hantu melalui sistem Hantugo, pelajari asal-usul dan cerita di balik setiap hantu, serta tingkatkan kekuatan mereka melalui sistem evolusi. Tantang pemain lain dalam mode PvP (Player vs Player) menggunakan strategi dan kemampuan hantu yang telah dikumpulkan. Dilengkapi animasi 3D dengan karakter hantu khas Indonesia, HantuGo menghadirkan perpaduan eksplorasi, edukasi budaya, dan pertarungan yang seru.",
 
     'price' => 100,
-    'platforms' => ['android', 'ios'],
+    'platforms' => ['android'],
     'status' => 'available',
 
     'website_url' => null,
@@ -73,7 +73,7 @@ class DatabaseSeeder extends Seeder
     'description' => "Langkah Pertama Kuasai Bahasa Jepang Bersama Teman Bulu Favoritmu! Hiragana Neko adalah aplikasi pembelajaran bahasa Jepang yang dirancang khusus untuk pemula. Mempelajari alfabet Jepang seperti Hiragana dan Katakana sering kali terasa mengintimidasi dan membosankan. Hiragana Neko menghadirkan metode belajar berbasis gamifikasi yang ramah dan menyenangkan, sehingga proses menghafal karakter Jepang yang rumit berubah menjadi permainan seru bersama karakter kucing lucu (Neko).\n\nNikmati berbagai fitur interaktif seperti flashcard visual dengan ilustrasi unik untuk mempercepat daya ingat, kuis latihan menulis sesuai urutan goresan (stroke order), serta tantangan harian dan sistem reward berupa poin dan badge. Dengan Hiragana Neko, pengguna dapat belajar bahasa Jepang dari nol melalui pengalaman belajar yang menyenangkan dan interaktif.",
 
     'price' => 100,
-    'platforms' => ['android', 'ios'],
+    'platforms' => ['android'],
     'status' => 'available',
 
     'website_url' => null,
@@ -84,12 +84,10 @@ class DatabaseSeeder extends Seeder
     'image' => 'images/products/hiragananeko.png',
 
     'gallery' => [
-        'images/learn hiragana/hiragana1.webp',
-        'images/learn hiragana/hiragana2.webp',
-        'images/learn hiragana/hiragana3.webp',
-        'images/learn hiragana/hiragana4.webp',
-        'images/learn hiragana/hiragana5.webp',
-        'images/learn hiragana/hiaragana6.webp',
+        'images/products/hiragananeko.png',
+        'images/learn hiragana/hiaragagallery1.webp',
+        'images/learn hiragana/hiraganagallery2.webp',
+        'images/learn hiragana/hiraganagallery3.webp',
     ],
 
     'screenshots' => [
@@ -137,7 +135,7 @@ class DatabaseSeeder extends Seeder
     'image' => 'images/products/melajah.webp',
 
     'gallery' => [
-        'images/melajah/melajah.webp',
+        'images/products/melajah.webp',
         'images/melajah/melajahaksara.webp',
         'images/melajah/melajahdashboard.webp',
         'images/melajah/melajahkamus.webp',
@@ -188,10 +186,10 @@ class DatabaseSeeder extends Seeder
     'image' => 'images/products/trisandya.webp',
 
     'gallery' => [
+        'images/products/trisandya.webp',
         'images/trisandhya/trisandhya1.webp',
         'images/trisandhya/trisandhya2.webp',
         'images/trisandhya/trisandhya3.webp',
-        'images/trisandhya/trisandhya4.webp',
     ],
 
     'screenshots' => [
@@ -233,21 +231,21 @@ Untuk mendukung pengelolaan perizinan karyawan, AbsenYuk menyediakan sistem peng
 
 Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi akun, perlindungan data, serta penyimpanan informasi kehadiran yang terpusat untuk mendukung penyajian laporan secara akurat. Dengan antarmuka modern, navigasi sederhana, dan fitur yang saling terintegrasi, aplikasi ini membantu menyederhanakan proses administrasi kehadiran, meningkatkan produktivitas karyawan, serta mendukung perusahaan dalam membangun sistem manajemen absensi yang lebih aman, transparan, dan terorganisir.',
     'price' => 100,
-    'platforms' => ['android'],
+    'platforms' => ['web'],
     'status' => 'available',
 
-    'website_url' => null,
+    'website_url' => 'https://absenyuk.id/login',
     'demo_url' => null,
     'app_store_url' => null,
-    'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebase.absenyuk',
+    'play_store_url' => null,
 
     'image' => 'images/products/absenyuk.png',
 
     'gallery' => [
-        'images/absenyuk/absenyuk1.webp',
-        'images/absenyuk/absenyuk2.webp',
-        'images/absenyuk/absenyuk3.webp',
-        'images/absenyuk/absenyuk4.webp',
+        'images/products/absenyuk.png',
+        'images/absenyuk/absenthumb1.webp',
+        'images/absenyuk/absenthumb2.webp',
+        'images/absenyuk/absenthumb3.webp',
     ],
 
     'screenshots' => [
@@ -288,16 +286,16 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
     'status' => 'available',
 
     'website_url' => null,
-    'demo_url' => null,
+    'demo_url' => 'https://www.instagram.com/reel/C_8QPU9O7Gc/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
     'app_store_url' => 'https://apps.apple.com/id/app/natya-membership-app/id6711353392?l=id',
     'play_store_url' => 'https://play.google.com/store/apps/details?id=com.natyahotel.membership&pcampaignid=web_share',
     'image' => 'images/products/natya.png',
 
     'gallery' => [
+        'images/products/natya.png',
         'images/natyahotel/natya1.webp',
         'images/natyahotel/natya2.webp',
         'images/natyahotel/natya3.webp',
-        'images/natyahotel/natya4.webp',
     ],
 
     'screenshots' => [
@@ -365,7 +363,7 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'short_description' => 'Aplikasi membership untuk pelanggan Coco Mart dengan sistem point, stamp, dan hadiah event.',
                 'description' => 'CocoClub adalah aplikasi membership yang dirancang untuk meningkatkan loyalitas pelanggan jaringan Coco Supermarket dan Coco Mart. Pelanggan dapat menunjukkan barcode atau QR Code member saat bertransaksi, mengumpulkan point, lalu menukarkannya menjadi stamp. Stamp tersebut dapat digunakan untuk mengikuti event seperti Cocofest dan memperebutkan berbagai hadiah menarik. Aplikasi juga menyediakan informasi lokasi toko, promo produk, serta riwayat transaksi, penukaran, dan undian, semuanya dalam tampilan cerah dan mudah digunakan.',
                 'price' => 100,
-                'platforms' => ['android', 'ios'],
+                'platforms' => ['android'],
                 'status' => 'available',
                 'website_url' => null,
                 'demo_url' => null,
@@ -373,10 +371,10 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'play_store_url' => 'https://play.google.com/store/apps/details?id=com.cocogroupbali.membership&pcampaignid=web_share',
                 'image' => 'images/products/CocoClub.png',
                 'gallery' => [
-                    'images/cococlub/coco.webp',
-                    'images/cococlub/coco2.webp',
-                    'images/cococlub/coco3.webp',
-                    'images/cococlub/coco4.webp',
+                    'images/products/CocoClub.png',
+                    'images/cococlub/cocogallery2.webp',
+                    'images/cococlub/cocogallery3.webp',
+                    'images/cococlub/cocogallery4.webp',
                 ],
                 'screenshots' => [
                     'images/cococlub/coco.webp',
@@ -409,18 +407,18 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'short_description' => 'Aplikasi monitoring proyek konstruksi untuk absensi lokasi, laporan harian, dan pengajuan material.',
                 'description' => 'LJK Site Monitor adalah solusi digital untuk memantau pekerjaan proyek konstruksi secara terstruktur dan real-time. Tim lapangan dapat melakukan absensi berbasis GPS dengan verifikasi wajah, membuat laporan harian maupun mingguan lengkap dengan foto, serta mengajukan kebutuhan material dan melacak statusnya. Dashboard menampilkan jadwal presensi, jam kerja, dan menu aktivitas utama dalam satu tampilan, sehingga koordinasi antara pekerja lapangan dan pengelola proyek menjadi lebih cepat, transparan, dan akurat.',
                 'price' => 100,
-                'platforms' => ['web', 'android'],
+                'platforms' => ['android'],
                 'status' => 'available',
                 'website_url' => null,
-                'demo_url' => null,
+                'demo_url' => 'https://www.instagram.com/reel/C-2pw5ivSJz/?utm_source=ig_web_copy_link&dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
                 'app_store_url' => null,
                 'play_store_url' => 'https://play.google.com/store/apps/details?id=id.ljk.monitor&pcampaignid=web_share',
                 'image' => 'images/products/ljkthumb.png',
                 'gallery' => [
+                    'images/products/ljkthumb.png',
                     'images/ljksite/ljk1.webp',
                     'images/ljksite/ljk2.webp',
                     'images/ljksite/ljk3.webp',
-                    'images/ljksite/ljk4.webp',
                 ],
                 'screenshots' => [
                     'images/ljksite/ljk1.webp',
@@ -451,7 +449,7 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'short_description' => 'Aplikasi panduan wisata budaya Bali: tradisi, tempat ibadah, kalender upacara, dan jejak cerita.',
                 'description' => 'Loka Nusantara membantu wisatawan dan pecinta budaya menjelajahi tradisi, tempat ibadah, dan kuliner lokal Bali. Aplikasi menghadirkan Story Trail berupa rute perjalanan bertema sejarah lengkap dengan cerita di setiap pemberhentian, panduan audio untuk mendengarkan kisah sebuah tempat, serta peta interaktif dengan kategori destinasi seperti tradisi, pura, masjid, dan gereja. Kalender Tradisi dan Budaya menampilkan hari raya, upacara, dan festival yang akan datang, sementara asisten Tanya Loka siap menjawab pertanyaan tentang tiap destinasi.',
                 'price' => 100,
-                'platforms' => ['android', 'ios'],
+                'platforms' => ['android'],
                 'status' => 'available',
                 'website_url' => null,
                 'demo_url' => null,
@@ -459,10 +457,10 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'play_store_url' => 'https://play.google.com/store/apps/details?id=id.semotif.mobile&pcampaignid=web_share',
                 'image' => 'images/products/lokathumb.png',
                 'gallery' => [
+                    'images/products/lokathumb.png',
                     'images/lokanusantara/loka1.webp',
                     'images/lokanusantara/loka2.webp',
                     'images/lokanusantara/loka3.webp',
-                    'images/lokanusantara/loka4.webp',
                 ],
                 'screenshots' => [
                     'images/lokanusantara/loka1.webp',
@@ -500,10 +498,10 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebasedigital.morsecode&pcampaignid=web_share',
                 'image' => 'images/products/morsecode.png',
                 'gallery' => [
+                    'images/products/morsecode.png',
                     'images/morsecode/morse1.webp',
                     'images/morsecode/morse2.webp',
                     'images/morsecode/morse3.webp',
-                    'images/morsecode/morse4.webp',
                 ],
                 'screenshots' => [
                     'images/morsecode/morse1.webp',
@@ -533,7 +531,7 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'short_description' => 'Aplikasi hospitality Sanga Sanga untuk menjelajahi villa, layanan wellness, dan reservasi.',
                 'description' => 'Aplikasi ini menghadirkan pengalaman digital untuk Sanga Sanga, mulai dari menjelajahi properti villa, kamar, layanan, restoran, penawaran khusus, hingga galeri foto. Pengguna dapat melihat paket menginap seperti Rejuvenation Through Silence, mengeksplorasi villa dengan private pool, mengetahui venue acara, serta menikmati layanan spa dan wellness. Navigasi yang sederhana dan visual yang elegan memudahkan tamu melakukan pemesanan villa maupun spa langsung dari aplikasi.',
                 'price' => 100,
-                'platforms' => ['web', 'android'],
+                'platforms' => ['android'],
                 'status' => 'available',
                 'website_url' => null,
                 'demo_url' => null,
@@ -541,10 +539,10 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'play_store_url' => 'https://play.google.com/store/apps/details?id=com.booknpay.sangasangahospitality&pcampaignid=web_share',
                 'image' => 'images/products/sangasanga.png',
                 'gallery' => [
+                    'images/products/sangasanga.png',
                     'images/sangahospital/sanga1.webp',
                     'images/sangahospital/sanga2.webp',
                     'images/sangahospital/sanga3.webp',
-                    'images/sangahospital/sanga4.webp',
                 ],
                 'screenshots' => [
                     'images/sangahospital/sanga1.webp',
@@ -576,7 +574,7 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'short_description' => 'Aplikasi baca dan dengar cerita rakyat Bali (satua) yang dapat diakses sepenuhnya offline.',
                 'description' => 'Satua Bali adalah aplikasi edukasi untuk melestarikan cerita rakyat Bali yang diwariskan turun-temurun. Tersedia belasan kisah dalam kategori fabel, dongeng, dan legenda, seperti I Siap Selem dan I Lutung teken I Kakua, lengkap dengan ilustrasi berwarna yang menarik. Pembaca dapat memilih bahasa Indonesia atau Bali, mengatur ukuran huruf, menyimpan cerita favorit, dan melanjutkan progres bacaan. Seluruh cerita, gambar, dan huruf tersimpan di dalam aplikasi sehingga dapat dinikmati tanpa koneksi internet.',
                 'price' => 100,
-                'platforms' => ['android', 'ios'],
+                'platforms' => ['android'],
                 'status' => 'available',
                 'website_url' => null,
                 'demo_url' => null,
@@ -584,10 +582,10 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebasedigital.satuabali&pcampaignid=web_share',
                 'image' => 'images/products/satuabali.png',
                 'gallery' => [
+                    'images/products/satuabali.png',
                     'images/satuabali/satuabali1.webp',
                     'images/satuabali/satuabali2.webp',
                     'images/satuabali/satuabali3.webp',
-                    'images/satuabali/satuabali4.webp',
                 ],
                 'screenshots' => [
                     'images/satuabali/satuabali1.webp',
@@ -616,7 +614,7 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'short_description' => 'Aplikasi pembacaan kartu tarot dengan interpretasi AI untuk berbagai jenis pembacaan.',
                 'description' => 'Tarot AI mengajak pengguna menarik napas, mengajukan pertanyaan, dan membiarkan kartu berbicara. Tersedia beberapa jenis pembacaan seperti Daily Card, Past-Present-Future, Relationship, dan Crossroads. Pengguna memilih kartu dengan insting dari tumpukan yang dapat diacak ulang, lalu melihat makna kartu dalam posisi upright maupun reversed beserta kata kunci dan elemennya. Setiap pembacaan dilengkapi interpretasi AI yang merangkum pesan kartu dan saran praktis. Tampilan gelap bernuansa mistis dengan dukungan dua bahasa membuat pengalaman terasa tenang dan imersif.',
                 'price' => 100,
-                'platforms' => ['android', 'ios'],
+                'platforms' => ['android'],
                 'status' => 'available',
                 'website_url' => null,
                 'demo_url' => null,
@@ -624,10 +622,10 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebasedigital.tarotai&pcampaignid=web_share',
                 'image' => 'images/products/tarotai.png',
                 'gallery' => [
+                    'images/products/tarotai.png',
                     'images/tarot/tarot1.webp',
                     'images/tarot/tarot2.webp',
                     'images/tarot/tarot3.webp',
-                    'images/tarot/tarot4.webp',
                 ],
                 'screenshots' => [
                     'images/tarot/tarot1.webp',
@@ -656,7 +654,7 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'short_description' => 'Game teka-teki silang bertema budaya Indonesia dengan level, TTS harian, dan statistik.',
                 'description' => 'TTS Nusantara adalah game teka-teki silang berbahasa Indonesia yang mengangkat tema khas Nusantara, seperti Budaya Nusantara, Kuliner Daerah, Sejarah Indonesia, Jadul 90-an, Sepak Bola, dan Pengetahuan Umum. Setiap kategori memiliki 8 level dengan petunjuk mendatar dan menurun yang menantang. Tersedia TTS Harian untuk menjaga streak, koin untuk membuka huruf, serta fitur cek jawaban. Pemain juga dapat memantau statistik permainan dan meraih lencana pencapaian. Seluruh kategori dapat dimainkan secara offline.',
                 'price' => 100,
-                'platforms' => ['android', 'ios'],
+                'platforms' => ['android'],
                 'status' => 'available',
                 'website_url' => null,
                 'demo_url' => null,
@@ -664,10 +662,10 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'play_store_url' => 'https://play.google.com/store/apps/details?id=com.codebasedigital.ttsnusantara&pcampaignid=web_share',
                 'image' => 'images/products/ttnusantara.png',
                 'gallery' => [
+                    'images/products/ttnusantara.png',
                     'images/tekatekisilang/tekateki1.webp',
                     'images/tekatekisilang/tekateki2.webp',
                     'images/tekatekisilang/tekateki3.webp',
-                    'images/tekatekisilang/tekateki4.webp',
                 ],
                 'screenshots' => [
                     'images/tekatekisilang/tekateki1.webp',

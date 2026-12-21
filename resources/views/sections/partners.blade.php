@@ -5,8 +5,8 @@
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11a3 3 0 100-6 3 3 0 000 6zM2 20a6 6 0 0112 0M16 11a3 3 0 100-6M18 20a6 6 0 00-3-5.2"/></svg>
             </span>
             <div>
-                <h2 class="text-3xl font-bold tracking-tight">Mitra Kami</h2>
-                <p class="mt-1 text-slate-600">Logo, nama mitra, info kerja sama singkat.</p>
+                <h2 class="text-3xl font-bold tracking-tight">{{ __('ui.partners.title') }}</h2>
+                <p class="mt-1 text-slate-600">{{ __('ui.partners.subtitle') }}</p>
             </div>
         </div>
 
@@ -24,7 +24,7 @@
                 @foreach ([1, 2] as $copy)
                     <div class="marquee-group" @if ($copy === 2) aria-hidden="true" @endif>
                         @foreach ($items as $item)
-                            <div class="partner-card flex w-40 shrink-0 flex-col items-center justify-center rounded-lg border border-blue-100 bg-white px-4 py-5 text-center sm:w-44" title="{{ $item['info'] }}">
+                            <div class="partner-card flex w-40 shrink-0 flex-col items-center justify-center rounded-xl border border-blue-100 bg-white px-4 py-5 text-center sm:w-44" title="{{ $item['info'] }}">
                                 @if ($item['logo'])
                                     <img src="{{ asset($item['logo']) }}" alt="{{ $item['name'] }}" class="mx-auto h-10 object-contain">
                                 @else
@@ -40,6 +40,6 @@
                 @endforeach
             </div>
         </div>
-        <p class="mt-2 text-center text-xs text-slate-400">Arahkan kursor ke deretan mitra untuk menjeda</p>
+        <p class="mt-2 text-center text-xs text-slate-400">{{ __('ui.partners.hint') }}</p>
     </div>
 </section>
