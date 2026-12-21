@@ -727,5 +727,7 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                 'info' => $partner['info'],
             ]);
         }
+
+        $this->call(SiteTextSeeder::class);
     }
 }

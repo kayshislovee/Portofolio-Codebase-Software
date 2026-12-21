@@ -4,16 +4,16 @@
             <span class="icon-tile">
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4L7.5 17l.9-5L4.8 8.3l5-.7L12 3z"/></svg>
             </span>
-            <h2 class="text-3xl font-bold tracking-tight">{{ __('ui.why.title') }}</h2>
+            <h2 class="text-3xl font-bold tracking-tight">{{ ui('why.title') }}</h2>
         </div>
-        <p class="reveal reveal-d1 mt-3 text-slate-600">{{ __('ui.why.subtitle') }}</p>
+        <p class="reveal reveal-d1 mt-3 text-slate-600">{{ ui('why.subtitle') }}</p>
 
         @php
             $points = [
-                [__('ui.why.p1_title'), __('ui.why.p1_text'), 'M8 11a3 3 0 100-6 3 3 0 000 6zM2 20a6 6 0 0112 0M16 11a3 3 0 100-6M18 20a6 6 0 00-3-5.2'],
-                [__('ui.why.p2_title'), __('ui.why.p2_text'), 'M4 7h16v10H4zM8 11h4M8 14h8M4 17h16'],
-                [__('ui.why.p3_title'), __('ui.why.p3_text'), 'M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6l7-3zM9 12l2 2 4-4'],
-                [__('ui.why.p4_title'), __('ui.why.p4_text'), 'M4 12a8 8 0 1116 0M4 12h3m10 0h3M12 12l4-4M12 12v5'],
+                [ui('why.p1_title'), ui('why.p1_text'), 'M8 11a3 3 0 100-6 3 3 0 000 6zM2 20a6 6 0 0112 0M16 11a3 3 0 100-6M18 20a6 6 0 00-3-5.2'],
+                [ui('why.p2_title'), ui('why.p2_text'), 'M4 7h16v10H4zM8 11h4M8 14h8M4 17h16'],
+                [ui('why.p3_title'), ui('why.p3_text'), 'M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6l7-3zM9 12l2 2 4-4'],
+                [ui('why.p4_title'), ui('why.p4_text'), 'M4 12a8 8 0 1116 0M4 12h3m10 0h3M12 12l4-4M12 12v5'],
             ];
         @endphp
         <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

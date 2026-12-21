@@ -122,4 +122,10 @@ return [
         'order' => 'Halo, saya ingin memesan produk ":name".',
         'similar' => 'Halo, saya tertarik dengan produk serupa ":name".',
     ],
+    'company' => [
+        'email' => 'codebasedigitalsolutions@gmail.com',
+        'whatsapp' => '6281353300571',
+        'address' => 'Jl. Kemuda No.6, Tonja, Denpasar Utara, Bali 80237',
+        'instagram' => 'https://www.instagram.com/codebasedigital',
+    ],
 ];

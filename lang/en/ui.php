@@ -122,4 +122,10 @@ return [
         'order' => 'Hello, I would like to order the product ":name".',
         'similar' => 'Hello, I am interested in a product similar to ":name".',
     ],
+    'company' => [
+        'email' => 'codebasedigitalsolutions@gmail.com',
+        'whatsapp' => '6281353300571',
+        'address' => 'Jl. Kemuda No.6, Tonja, Denpasar Utara, Bali 80237',
+        'instagram' => 'https://www.instagram.com/codebasedigital',
+    ],
 ];

@@ -150,8 +150,8 @@ class Product extends Model
 
     public function whatsappLink(?string $message = null): string
     {
-        $message ??= __('ui.whatsapp.default', ['name' => $this->localized_name]);
+        $message ??= ui('whatsapp.default', ['name' => $this->localized_name]);
 
-        return 'https://wa.me/'.config('company.whatsapp').'?text='.rawurlencode($message);
+        return 'https://wa.me/'.ui('company.whatsapp').'?text='.rawurlencode($message);
     }
 }

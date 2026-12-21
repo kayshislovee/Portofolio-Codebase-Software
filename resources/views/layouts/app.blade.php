@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', config('company.name'))</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logoCodebase.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logoCodebase.png') }}">
     <script>
         try { if (sessionStorage.getItem('cb-loaded') === '1') document.documentElement.classList.add('loader-skip'); } catch (e) {}
     </script>

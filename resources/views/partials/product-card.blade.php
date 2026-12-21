@@ -14,7 +14,7 @@
         <p class="h-4 text-[10px] font-semibold uppercase tracking-wide text-blue-600 sm:text-xs">{{ $product->category_label }}</p>
         <h3 class="mt-1 line-clamp-2 h-10 text-sm font-bold sm:h-14 sm:text-lg">{{ $product->localized_name }}</h3>
         <p class="mt-1 line-clamp-2 h-8 text-xs text-slate-600 sm:h-10 sm:text-sm">{{ $product->localized_short_description }}</p>
-        <p class="mt-2 h-4 truncate text-[10px] text-slate-400 sm:text-xs">{{ __('ui.card.platform') }}: {{ implode(' · ', $product->platform_labels) }}</p>
+        <p class="mt-2 h-4 truncate text-[10px] text-slate-400 sm:text-xs">{{ ui('card.platform') }}: {{ implode(' · ', $product->platform_labels) }}</p>
 
         <p class="mt-3 mb-3 flex items-center gap-1.5 text-sm font-bold text-ink sm:text-lg">
             <svg class="h-3.5 w-3.5 shrink-0 text-blue-600 sm:h-4 sm:w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V4h7l10 8z"/><circle cx="7.5" cy="7.5" r="1"/></svg>
@@ -22,7 +22,7 @@
         </p>
 
         <a href="{{ route('products.show', $product) }}" class="btn btn-outline mt-auto w-full justify-center !px-2 !py-1.5 !text-xs sm:!px-5 sm:!py-2.5 sm:!text-sm">
-            {{ __('ui.card.view') }}
+            {{ ui('card.view') }}
             <svg class="h-3 w-3 sm:h-4 sm:w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </a>
 
