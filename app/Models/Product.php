@@ -11,9 +11,9 @@ class Product extends Model
     public const CTA_DOWNLOAD = 'download'; // produk app -> App Store / Google Play
 
     protected $fillable = [
-        'slug', 'name', 'category', 'genre', 'short_description', 'description',
+        'slug', 'name', 'name_en', 'category', 'genre', 'short_description', 'short_description_en', 'description', 'description_en',
         'price', 'platforms', 'status', 'website_url', 'demo_url',
-        'app_store_url', 'play_store_url', 'image', 'gallery', 'features',
+        'app_store_url', 'play_store_url', 'image', 'gallery', 'features', 'features_en',
         'video_url', 'screenshots', 'feature_icons', 'technologies',
     ];
 
@@ -22,6 +22,7 @@ class Product extends Model
         'gallery' => 'array',
         'screenshots' => 'array',
         'features' => 'array',
+        'features_en' => 'array',
         'feature_icons' => 'array',
         'technologies' => 'array',
         'price' => 'integer',
@@ -37,6 +38,67 @@ class Product extends Model
         $key = 'ui.categories.'.$this->category;
 
         return __($key) !== $key ? __($key) : config('company.categories.'.$this->category, $this->category);
+    }
+
+    public function getLocalizedNameAttribute(): string
+    {
+        return $this->localizedValue('name');
+    }
+
+    public function getLocalizedShortDescriptionAttribute(): string
+    {
+        return $this->localizedValue('short_description');
+    }
+
+    public function getLocalizedDescriptionAttribute(): string
+    {
+        return $this->localizedValue('description');
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public function getLocalizedFeaturesAttribute(): array
+    {
+        $locale = app()->getLocale();
+        if ($locale !== 'id') {
+            $translated = $this->{'features_'.$locale} ?? null;
+            if (is_array($translated) && $translated !== []) {
+                return $translated;
+            }
+        }
+
+        return $this->features ?? [];
+    }
+
+    /**
+     * Pecah deskripsi (teks polos atau HTML dari editor) jadi paragraf bersih.
+     *
+     * @return array<int, string>
+     */
+    public function getDescriptionParagraphsAttribute(): array
+    {
+        $text = (string) $this->localized_description;
+        $text = preg_replace('/<br\s*\/?>/i', "\n", $text);
+        $text = preg_replace('/<\/p>/i', "\n\n", $text);
+        $text = html_entity_decode(strip_tags($text), ENT_QUOTES, 'UTF-8');
+
+        $paragraphs = array_map('trim', preg_split("/\n{2,}/", $text) ?: []);
+
+        return array_values(array_filter($paragraphs, fn ($paragraph) => $paragraph !== ''));
+    }
+
+    private function localizedValue(string $field): string
+    {
+        $locale = app()->getLocale();
+        if ($locale !== 'id') {
+            $value = $this->{$field.'_'.$locale} ?? null;
+            if (filled($value)) {
+                return (string) $value;
+            }
+        }
+
+        return (string) ($this->{$field} ?? '');
     }
 
     public function getPlatformLabelsAttribute(): array
@@ -88,7 +150,7 @@ class Product extends Model
 
     public function whatsappLink(?string $message = null): string
     {
-        $message ??= __('ui.whatsapp.default', ['name' => $this->name]);
+        $message ??= __('ui.whatsapp.default', ['name' => $this->localized_name]);
 
         return 'https://wa.me/'.config('company.whatsapp').'?text='.rawurlencode($message);
     }

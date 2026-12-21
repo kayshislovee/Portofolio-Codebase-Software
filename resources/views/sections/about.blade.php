@@ -1,7 +1,7 @@
 <section id="about" class="border-y border-blue-100 bg-blue-50/50 py-16">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-[1fr_1.4fr]">
         <div class="reveal">
-            <div class="overflow-hidden rounded-xl border border-blue-100 bg-white">
+            <div class="media-frame tilt-3d overflow-hidden rounded-xl border border-blue-100 bg-white">
                 <img src="{{ asset('images/tentang.webp') }}" alt="Tim Codebase Digital Solutions" class="aspect-[4/3] w-full object-cover">
             </div>
         </div>

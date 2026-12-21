@@ -12,8 +12,8 @@
 
     <div class="flex flex-1 flex-col p-3 sm:p-4">
         <p class="h-4 text-[10px] font-semibold uppercase tracking-wide text-blue-600 sm:text-xs">{{ $product->category_label }}</p>
-        <h3 class="mt-1 line-clamp-2 h-10 text-sm font-bold sm:h-14 sm:text-lg">{{ $product->name }}</h3>
-        <p class="mt-1 line-clamp-2 h-8 text-xs text-slate-600 sm:h-10 sm:text-sm">{{ $product->short_description }}</p>
+        <h3 class="mt-1 line-clamp-2 h-10 text-sm font-bold sm:h-14 sm:text-lg">{{ $product->localized_name }}</h3>
+        <p class="mt-1 line-clamp-2 h-8 text-xs text-slate-600 sm:h-10 sm:text-sm">{{ $product->localized_short_description }}</p>
         <p class="mt-2 h-4 truncate text-[10px] text-slate-400 sm:text-xs">{{ __('ui.card.platform') }}: {{ implode(' · ', $product->platform_labels) }}</p>
 
         <p class="mt-3 mb-3 flex items-center gap-1.5 text-sm font-bold text-ink sm:text-lg">

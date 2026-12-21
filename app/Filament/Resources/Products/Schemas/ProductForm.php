@@ -9,6 +9,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Str;
 
@@ -76,6 +77,25 @@ class ProductForm
                     ->directory('images/products/screenshots'),
                 TagsInput::make('features')
                     ->columnSpanFull(),
+                Section::make('English translation')
+                    ->description('Opsional. Jika kosong, frontend memakai teks Indonesia.')
+                    ->columns(2)
+                    ->collapsible()
+                    ->columnSpanFull()
+                    ->schema([
+                        TextInput::make('name_en')
+                            ->label('Name (EN)'),
+                        Textarea::make('short_description_en')
+                            ->label('Short description (EN)')
+                            ->rows(2)
+                            ->maxLength(255),
+                        RichEditor::make('description_en')
+                            ->label('Description (EN)')
+                            ->columnSpanFull(),
+                        TagsInput::make('features_en')
+                            ->label('Features (EN)')
+                            ->columnSpanFull(),
+                    ]),
             ]);
     }
 }

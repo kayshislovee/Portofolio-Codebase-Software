@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $product->name.' — '.config('company.name'))
+@section('title', $product->localized_name.' — '.config('company.name'))
 
 @section('content')
     @php
@@ -15,7 +15,7 @@
             ->take(4)
             ->values()
             ->all();
-        $features = $product->features ?: [];
+        $features = $product->localized_features;
     @endphp
 
     {{-- A. HEADER PRODUK --}}
@@ -60,14 +60,14 @@
                 @endforeach
             </div>
 
-            <h1 class="reveal reveal-d1 mt-4 text-3xl font-bold tracking-tight">{{ $product->name }}</h1>
-            <p class="reveal reveal-d2 mt-3 text-slate-600">{{ $product->short_description }}</p>
+            <h1 class="reveal reveal-d1 mt-4 text-3xl font-bold tracking-tight">{{ $product->localized_name }}</h1>
+            <p class="reveal reveal-d2 mt-3 text-slate-600">{{ $product->localized_short_description }}</p>
             <p class="reveal reveal-d3 mt-6 text-2xl font-bold">{{ $product->formatted_price }}</p>
 
             <div class="mt-5 flex max-w-md flex-wrap gap-3">
                 @switch($product->cta_type)
                     @case(\App\Models\Product::CTA_ORDER)
-                        <a href="{{ $product->whatsappLink(__('ui.whatsapp.order', ['name' => $product->name])) }}"
+                        <a href="{{ $product->whatsappLink(__('ui.whatsapp.order', ['name' => $product->localized_name])) }}"
                            target="_blank" rel="noopener" class="btn btn-dark w-full">
                             {{ __('ui.detail.order') }}
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
@@ -146,7 +146,7 @@
             </div>
             <p class="reveal reveal-d1 mt-1 text-slate-500">{{ __('ui.detail.description_sub') }}</p>
             <div class="reveal reveal-d2 mt-6 space-y-4 rounded-xl border border-slate-200 bg-white p-6 text-slate-700">
-                @foreach (preg_split("/\n{2,}/", (string) $product->description) as $para)
+                @foreach ($product->description_paragraphs as $para)
                     <p>{{ $para }}</p>
                 @endforeach
             </div>
@@ -223,7 +223,7 @@
         <div class="mx-auto max-w-2xl px-4">
             <h2 class="reveal text-3xl font-bold tracking-tight md:text-4xl">{{ __('ui.detail.similar_title') }}</h2>
             <p class="reveal reveal-d1 mt-3 text-slate-600">{{ __('ui.detail.similar_text') }}</p>
-            <a href="{{ $product->whatsappLink(__('ui.whatsapp.similar', ['name' => $product->name])) }}"
+            <a href="{{ $product->whatsappLink(__('ui.whatsapp.similar', ['name' => $product->localized_name])) }}"
                target="_blank" rel="noopener" class="btn btn-dark reveal reveal-d2 mt-6">
                 {{ __('ui.detail.chat') }}
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>

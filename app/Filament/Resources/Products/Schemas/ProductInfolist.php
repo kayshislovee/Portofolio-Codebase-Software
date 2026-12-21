@@ -41,6 +41,23 @@ class ProductInfolist
                     ->listWithLineBreaks()
                     ->placeholder('-')
                     ->columnSpanFull(),
+                TextEntry::make('name_en')
+                    ->label('Name (EN)')
+                    ->placeholder('-'),
+                TextEntry::make('short_description_en')
+                    ->label('Short description (EN)')
+                    ->placeholder('-')
+                    ->columnSpanFull(),
+                TextEntry::make('description_en')
+                    ->label('Description (EN)')
+                    ->placeholder('-')
+                    ->columnSpanFull(),
+                TextEntry::make('features_en')
+                    ->label('Features (EN)')
+                    ->bulleted()
+                    ->listWithLineBreaks()
+                    ->placeholder('-')
+                    ->columnSpanFull(),
                 TextEntry::make('gallery')
                     ->formatStateUsing(fn ($state) => is_array($state) ? count($state).' gambar' : $state)
                     ->placeholder('-'),

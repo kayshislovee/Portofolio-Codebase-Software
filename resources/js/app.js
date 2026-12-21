@@ -1,3 +1,31 @@
+// Preloader singkat pada kunjungan pertama (per sesi)
+const loader = document.getElementById('page-loader');
+if (loader) {
+    let seen = false;
+    try { seen = sessionStorage.getItem('cb-loaded') === '1'; } catch (e) { /* abaikan */ }
+    if (seen) {
+        loader.remove();
+    } else {
+        const startedAt = performance.now();
+        let hiding = false;
+        const hideLoader = () => {
+            if (hiding) return;
+            hiding = true;
+            const elapsed = performance.now() - startedAt;
+            window.setTimeout(() => {
+                loader.classList.add('is-done');
+                document.documentElement.style.overflow = '';
+                try { sessionStorage.setItem('cb-loaded', '1'); } catch (e) { /* abaikan */ }
+                window.setTimeout(() => loader.remove(), 500);
+            }, Math.max(0, 650 - elapsed));
+        };
+        document.documentElement.style.overflow = 'hidden';
+        if (document.readyState === 'complete') hideLoader();
+        else window.addEventListener('load', hideLoader, { once: true });
+        window.setTimeout(hideLoader, 2200); // jaring pengaman
+    }
+}
+
 // Sidebar mobile
 const sidebar = document.getElementById('mobile-sidebar');
 const sidebarToggle = document.getElementById('nav-toggle');
@@ -145,7 +173,18 @@ if (track) {
 // Scroll halus dengan durasi yang bisa diatur (lebih lambat dari bawaan browser)
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const smoothScrollTo = (targetY, duration = 900) => {
+let scrollFrame = null;
+const stopSmoothScroll = () => {
+    if (scrollFrame !== null) {
+        cancelAnimationFrame(scrollFrame);
+        scrollFrame = null;
+        document.documentElement.style.scrollBehavior = '';
+    }
+};
+['wheel', 'touchstart'].forEach((ev) => window.addEventListener(ev, stopSmoothScroll, { passive: true }));
+
+const smoothScrollTo = (targetY, duration = 950) => {
+    stopSmoothScroll();
     const root = document.documentElement;
     const previousBehavior = root.style.scrollBehavior;
     root.style.scrollBehavior = 'auto'; // cegah smooth bawaan menumpuk
@@ -157,10 +196,14 @@ const smoothScrollTo = (targetY, duration = 900) => {
     const step = (now) => {
         const progress = Math.min((now - startTime) / duration, 1);
         window.scrollTo(0, startY + distance * ease(progress));
-        if (progress < 1) requestAnimationFrame(step);
-        else root.style.scrollBehavior = previousBehavior;
+        if (progress < 1) {
+            scrollFrame = requestAnimationFrame(step);
+        } else {
+            scrollFrame = null;
+            root.style.scrollBehavior = previousBehavior;
+        }
     };
-    requestAnimationFrame(step);
+    scrollFrame = requestAnimationFrame(step);
 };
 
 document.querySelectorAll('a[href*="#"]').forEach((link) => {
@@ -174,7 +217,31 @@ document.querySelectorAll('a[href*="#"]').forEach((link) => {
         event.preventDefault();
         const top = target.getBoundingClientRect().top + window.scrollY - 80;
         if (prefersReducedMotion) window.scrollTo(0, top);
-        else smoothScrollTo(top, 900);
+        else smoothScrollTo(top);
         history.pushState(null, '', url.hash);
     });
+});
+
+// Saat halaman dikembalikan dari bfcache (tombol back browser), bersihkan state transisi
+window.addEventListener('pageshow', () => {
+    leavingPage = false;
+    document.body.classList.remove('is-leaving');
+});
+
+// Transisi keluar sebelum pindah halaman
+let leavingPage = false;
+document.addEventListener('click', (event) => {
+    if (leavingPage || prefersReducedMotion || event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+    let url;
+    try { url = new URL(link.getAttribute('href'), location.href); } catch (e) { return; }
+    if (url.origin !== location.origin) return;
+    if (url.pathname === location.pathname && url.hash) return;
+    if (url.pathname.startsWith('/locale/')) return;
+    event.preventDefault();
+    leavingPage = true;
+    document.body.classList.add('is-leaving');
+    window.setTimeout(() => { location.href = url.href; }, 240);
 });

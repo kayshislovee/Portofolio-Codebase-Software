@@ -19,7 +19,7 @@
     </div>
 
     <div class="reveal reveal-d1">
-        <div class="dot-grid relative flex aspect-[4/3] items-center justify-center rounded-xl border border-blue-100 bg-blue-50/60 p-4 sm:p-6">
+        <div class="hero-frame tilt-3d dot-grid relative flex aspect-[4/3] items-center justify-center rounded-xl border border-blue-100 bg-blue-50/60 p-4 sm:p-6">
             <div class="animate-float flex h-full w-full items-center justify-center rounded-lg border border-blue-100 bg-white p-3 shadow-sm sm:p-5">
                 <img src="{{ asset('images/logoCodebase.png') }}" alt="{{ __('ui.hero.logo_alt') }}" class="h-full w-full object-contain">
             </div>
