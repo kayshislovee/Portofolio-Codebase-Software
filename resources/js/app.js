@@ -149,15 +149,17 @@ if (thumbs.length) {
     });
 }
 
-// Dokumentasi: geser frame ke kiri/kanan (tombol + drag mouse + swipe native)
-const track = document.getElementById('doc-track');
-if (track) {
-    const prev = document.getElementById('doc-prev');
-    const next = document.getElementById('doc-next');
+// Carousel geser ke samping (tombol + drag mouse + swipe native)
+const initCarousel = (trackId, prevId, nextId) => {
+    const track = document.getElementById(trackId);
+    if (!track) return;
+
+    const prev = document.getElementById(prevId);
+    const next = document.getElementById(nextId);
 
     const step = () => {
-        const slide = track.querySelector('.doc-slide');
-        return slide ? slide.getBoundingClientRect().width + 16 : 320;
+        const first = track.firstElementChild;
+        return first ? first.getBoundingClientRect().width + 16 : 320;
     };
     const updateButtons = () => {
         if (prev) prev.disabled = track.scrollLeft <= 2;
@@ -193,7 +195,10 @@ if (track) {
     track.addEventListener('pointerup', stopDrag);
     track.addEventListener('pointercancel', stopDrag);
     track.addEventListener('pointerleave', stopDrag);
-}
+};
+
+initCarousel('doc-track', 'doc-prev', 'doc-next');
+initCarousel('other-track', 'other-prev', 'other-next');
 
 // Scroll halus dengan durasi yang bisa diatur (lebih lambat dari bawaan browser)
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

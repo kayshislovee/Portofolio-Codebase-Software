@@ -105,6 +105,8 @@ return [
         'similar_title' => 'Interested in a similar product?',
         'similar_text' => 'Tell us what you need and our team will help build a similar solution.',
         'chat' => 'Chat via WhatsApp',
+        'other_products_title' => 'Other Products',
+        'other_products_sub' => 'Swipe to browse other products, or click to open its details.',
     ],
     'categories' => [
         'company-profile' => 'Company Profile',

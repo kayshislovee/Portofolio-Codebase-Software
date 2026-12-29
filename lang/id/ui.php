@@ -105,6 +105,8 @@ return [
         'similar_title' => 'Tertarik dengan produk yang mirip?',
         'similar_text' => 'Ceritakan kebutuhanmu, tim kami siap membantu membuatkan solusi serupa.',
         'chat' => 'Chat via WhatsApp',
+        'other_products_title' => 'Produk Lainnya',
+        'other_products_sub' => 'Geser untuk melihat produk lainnya, atau klik untuk langsung membuka detailnya.',
     ],
     'categories' => [
         'company-profile' => 'Profil Perusahaan',

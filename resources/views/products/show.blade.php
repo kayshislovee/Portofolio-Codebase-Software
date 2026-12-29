@@ -222,4 +222,60 @@
             </a>
         </div>
     </section>
+
+    {{-- F. PRODUK LAINNYA --}}
+    @if ($otherProducts->isNotEmpty())
+        <section class="border-t border-slate-200 bg-slate-50 py-12">
+            <div class="mx-auto max-w-6xl px-4">
+                <div class="reveal flex items-center gap-3">
+                    <span class="icon-tile">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM9 7V4h6v3M4 12h16M11 12v3h2v-3"/></svg>
+                    </span>
+                    <div>
+                        <h2 class="text-2xl font-bold tracking-tight">{{ ui('detail.other_products_title') }}</h2>
+                        <p class="mt-1 text-slate-500">{{ ui('detail.other_products_sub') }}</p>
+                    </div>
+                </div>
+
+                <div class="relative mt-6">
+                    <div id="other-track" class="doc-track snap-x gap-4 pb-2">
+                        @foreach ($otherProducts as $other)
+                            <article class="group relative flex w-[220px] flex-none snap-start flex-col overflow-hidden rounded-xl border border-blue-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg sm:w-[280px]">
+                                <div class="relative">
+                                    @include('partials.product-visual', ['product' => $other, 'class' => 'h-32 w-full sm:h-36'])
+                                    <span class="absolute left-3 top-3 rounded-md bg-blue-600 px-2.5 py-1 text-xs font-semibold text-white">{{ $other->genre }}</span>
+                                </div>
+                                <div class="flex flex-1 flex-col p-3 sm:p-4">
+                                    <p class="text-[11px] font-semibold uppercase tracking-wide text-blue-600">{{ $other->category_label }}</p>
+                                    <h3 class="mt-1 line-clamp-2 min-h-[2.625rem] text-[15px] font-bold sm:min-h-[3rem] sm:text-base">
+                                        <a href="{{ route('products.show', $other) }}" class="stretched-link">{{ $other->localized_name }}</a>
+                                    </h3>
+                                    <p class="mt-1 line-clamp-2 min-h-[2rem] text-xs text-slate-600 sm:min-h-[2.5rem] sm:text-sm">{{ $other->localized_short_description }}</p>
+                                    <p class="mt-1 truncate text-xs text-slate-400">{{ ui('card.platform') }}: {{ implode(' · ', $other->platform_labels) }}</p>
+                                    <p class="mt-3 mb-3 flex items-center gap-1.5 font-bold text-ink">
+                                        <svg class="h-4 w-4 shrink-0 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V4h7l10 8z"/><circle cx="7.5" cy="7.5" r="1"/></svg>
+                                        {{ $other->formatted_price }}
+                                    </p>
+                                    <a href="{{ route('products.show', $other) }}"
+                                       class="btn btn-outline relative z-10 mt-auto w-full justify-center !px-2 !py-1.5 !text-xs sm:!px-5 sm:!py-2.5 sm:!text-sm">
+                                        {{ ui('card.view') }}
+                                        <svg class="h-3 w-3 sm:h-4 sm:w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                                    </a>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
+
+                    <button type="button" id="other-prev" aria-label="{{ ui('detail.prev') }}"
+                            class="absolute left-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-slate-500 shadow-lg ring-1 ring-slate-200 transition hover:scale-105 hover:text-slate-800 disabled:pointer-events-none disabled:opacity-0">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <button type="button" id="other-next" aria-label="{{ ui('detail.next') }}"
+                            class="absolute right-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-slate-500 shadow-lg ring-1 ring-slate-200 transition hover:scale-105 hover:text-slate-800 disabled:pointer-events-none disabled:opacity-0">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+    @endif
 @endsection
