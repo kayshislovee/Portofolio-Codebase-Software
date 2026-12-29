@@ -172,29 +172,45 @@ const initCarousel = (trackId, prevId, nextId) => {
     window.addEventListener('resize', updateButtons);
     updateButtons();
 
+    let pressed = false;
     let dragging = false;
+    let suppressClick = false;
     let startX = 0;
     let startScroll = 0;
 
     track.addEventListener('pointerdown', (event) => {
         if (event.pointerType === 'touch') return; // swipe native sudah cukup
-        dragging = true;
+        pressed = true;
         startX = event.clientX;
         startScroll = track.scrollLeft;
-        track.classList.add('is-dragging');
-        try { track.setPointerCapture(event.pointerId); } catch (e) { /* abaikan */ }
     });
     track.addEventListener('pointermove', (event) => {
-        if (!dragging) return;
+        if (!pressed || event.pointerType === 'touch') return;
+        if (!dragging) {
+            // Gerakan kecil = klik biasa: jangan tangkap pointer, biarkan link bekerja
+            if (Math.abs(event.clientX - startX) <= 6) return;
+            dragging = true;
+            track.classList.add('is-dragging');
+            try { track.setPointerCapture(event.pointerId); } catch (e) { /* abaikan */ }
+        }
         track.scrollLeft = startScroll - (event.clientX - startX);
     });
     const stopDrag = () => {
+        if (dragging) suppressClick = true;
+        pressed = false;
         dragging = false;
         track.classList.remove('is-dragging');
     };
     track.addEventListener('pointerup', stopDrag);
     track.addEventListener('pointercancel', stopDrag);
     track.addEventListener('pointerleave', stopDrag);
+    // Setelah drag selesai, klik berikutnya yang muncul adalah sisa drag — batalkan
+    track.addEventListener('click', (event) => {
+        if (!suppressClick) return;
+        suppressClick = false;
+        event.preventDefault();
+        event.stopPropagation();
+    }, true);
 };
 
 initCarousel('doc-track', 'doc-prev', 'doc-next');
