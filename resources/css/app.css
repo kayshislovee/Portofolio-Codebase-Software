@@ -10,7 +10,13 @@
     --color-ink: #111827;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+/* Kurva gerak seragam untuk seluruh situs */
+:root {
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; }
 
 /* Preloader: logo masuk halus, bar progres deterministik, lalu tirai terangkat */
 .page-loader {
@@ -21,11 +27,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
     align-items: center;
     justify-content: center;
     background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
-    will-change: transform;
 }
 .page-loader.is-done {
     transform: translateY(-100%);
-    transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+    transition: transform 0.75s var(--ease-out-soft);
 }
 .loader-skip .page-loader { display: none; }
 .page-loader-inner {
@@ -70,21 +75,21 @@ html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
     font-variant-numeric: tabular-nums;
 }
 
-/* Masuk/keluar halaman: fade + naik halus */
-main { animation: page-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+/* Masuk/keluar halaman: fade + naik sangat halus */
+main { animation: page-in 0.65s var(--ease-out-soft) both; }
 @keyframes page-in {
-    from { opacity: 0; transform: translateY(16px); }
+    from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: none; }
 }
 body.is-leaving main {
     animation: none;
     opacity: 0;
-    transform: translateY(-10px);
-    transition: opacity 0.28s ease, transform 0.28s ease;
+    transform: translateY(-6px);
+    transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
 /* Header: bayangan muncul lembut setelah halaman di-scroll */
-.site-header { transition: box-shadow 0.4s ease, background-color 0.4s ease; }
+.site-header { transition: box-shadow 0.35s ease, background-color 0.35s ease; }
 .site-header.is-scrolled {
     background-color: rgba(255, 255, 255, 0.96);
     box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.28);
@@ -99,22 +104,22 @@ body.is-leaving main {
 .btn-outline { @apply border border-blue-200 bg-white text-slate-700 hover:border-blue-500 hover:bg-blue-50; }
 .section-label { @apply text-xs font-semibold uppercase tracking-widest text-blue-600; }
 
-/* Muncul saat discroll — naik halus yang menenangkan */
+/* Muncul saat discroll — gerak kecil, jeda bertahap yang rapi */
 .reveal { opacity: 0; }
 .reveal.is-visible {
     opacity: 1;
-    animation: reveal-in 1.05s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation: reveal-in 0.95s var(--ease-out-soft) backwards;
     animation-delay: var(--reveal-delay, 0ms);
 }
 @keyframes reveal-in {
-    from { opacity: 0; transform: translateY(24px); }
+    from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: none; }
 }
-.reveal-d1 { --reveal-delay: 90ms; }
-.reveal-d2 { --reveal-delay: 180ms; }
-.reveal-d3 { --reveal-delay: 270ms; }
-.reveal-d4 { --reveal-delay: 360ms; }
-.reveal-d5 { --reveal-delay: 450ms; }
+.reveal-d1 { --reveal-delay: 70ms; }
+.reveal-d2 { --reveal-delay: 140ms; }
+.reveal-d3 { --reveal-delay: 210ms; }
+.reveal-d4 { --reveal-delay: 280ms; }
+.reveal-d5 { --reveal-delay: 350ms; }
 
 /* Latar titik biru muda sebagai tekstur */
 .dot-grid {
@@ -128,31 +133,30 @@ body.is-leaving main {
 
 /* Hover yang tertahan */
 .lift {
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.32s var(--ease-out-soft), border-color 0.25s ease, box-shadow 0.32s ease;
 }
 .lift:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     border-color: #93c5fd;
-    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04), 0 16px 30px -18px rgba(37, 99, 235, 0.35);
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04), 0 14px 26px -18px rgba(37, 99, 235, 0.3);
 }
 
-/* Kartu produk: kesan 3D halus saat hover */
+/* Kartu produk: kedalaman tipis, tilt hanya mengikuti kursor lewat JS */
 .product-card {
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 22px -16px rgba(15, 23, 42, 0.35);
     transform-style: preserve-3d;
     transition:
-        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.45s ease,
+        transform 0.4s var(--ease-out-soft),
+        box-shadow 0.4s ease,
         border-color 0.25s ease;
 }
 .product-card:hover {
-    transform: perspective(900px) translateY(-5px) rotateX(2deg) rotateY(-2deg);
     border-color: #93c5fd;
-    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06), 0 26px 45px -22px rgba(37, 99, 235, 0.5);
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06), 0 22px 38px -22px rgba(37, 99, 235, 0.42);
 }
 /* Parallax halus pada gambar utama kartu (nilai --px/--py dari JS tilt) */
 .product-card .relative > img {
-    transform: scale(1.07) translate3d(calc(var(--px, 0) * -8px), calc(var(--py, 0) * -6px), 0);
+    transform: scale(1.05) translate3d(calc(var(--px, 0) * -5px), calc(var(--py, 0) * -4px), 0);
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: transform;
 }
@@ -164,22 +168,21 @@ body.is-leaving main {
 
 @keyframes float-soft {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+    50% { transform: translateY(-5px); }
 }
-.animate-float { animation: float-soft 8s ease-in-out infinite; }
+.animate-float { animation: float-soft 9s ease-in-out infinite; }
 
-/* Kedalaman halus untuk frame media: shadow berlapis + tilt tipis saat hover */
+/* Kedalaman halus untuk frame media */
 .hero-frame,
 .media-frame {
     box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04), 0 28px 55px -34px rgba(37, 99, 235, 0.4);
 }
 .tilt-3d {
     transform-style: preserve-3d;
-    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s ease;
+    transition: transform 0.5s var(--ease-out-soft), box-shadow 0.5s ease;
 }
 .tilt-3d:hover {
-    transform: perspective(1100px) rotateX(1.6deg) rotateY(-1.8deg) translateY(-2px);
-    box-shadow: 0 4px 8px rgba(15, 23, 42, 0.05), 0 34px 60px -34px rgba(37, 99, 235, 0.45);
+    box-shadow: 0 4px 8px rgba(15, 23, 42, 0.05), 0 32px 56px -34px rgba(37, 99, 235, 0.42);
 }
 
 /* Galeri dokumentasi: lebar tetap, tinggi mengikuti gambar */
@@ -228,30 +231,29 @@ body.is-leaving main {
 .marquee-track { display: flex; width: max-content; animation: marquee 55s linear infinite; will-change: transform; backface-visibility: hidden; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 .marquee-group { display: flex; gap: 1rem; padding-right: 1rem; }
-.partner-card { transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 20px -16px rgba(15, 23, 42, 0.3); }
-.partner-card:hover { transform: translateY(-3px); border-color: #93c5fd; box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05), 0 18px 30px -18px rgba(37, 99, 235, 0.35); }
+.partner-card { transition: border-color 0.25s ease, transform 0.3s var(--ease-out-soft), box-shadow 0.3s ease; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 20px -16px rgba(15, 23, 42, 0.3); }
+.partner-card:hover { transform: translateY(-2px); border-color: #93c5fd; box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05), 0 16px 26px -18px rgba(37, 99, 235, 0.32); }
 
-/* Sidebar mobile: meluncur dari kanan dengan animasi lembut */
+/* Sidebar mobile: meluncur dari kanan dengan animasi tenang */
 .mobile-sidebar { pointer-events: none; }
 .mobile-sidebar.is-open { pointer-events: auto; }
-.mobile-sidebar-overlay { opacity: 0; transition: opacity 0.5s ease; }
+.mobile-sidebar-overlay { opacity: 0; transition: opacity 0.45s ease; }
 .mobile-sidebar.is-open .mobile-sidebar-overlay { opacity: 1; }
 .mobile-sidebar-panel {
     transform: translate3d(100%, 0, 0);
-    transition: transform 0.6s cubic-bezier(0.32, 0.72, 0, 1);
-    will-change: transform;
+    transition: transform 0.55s var(--ease-out-soft);
     box-shadow: -20px 0 50px -20px rgba(15, 23, 42, 0.35);
 }
 .mobile-sidebar.is-open .mobile-sidebar-panel { transform: translate3d(0, 0, 0); }
 .mobile-sidebar-item {
     opacity: 0;
-    transform: translate3d(22px, 0, 0);
-    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translate3d(16px, 0, 0);
+    transition: opacity 0.45s ease, transform 0.45s var(--ease-out-soft);
 }
 .mobile-sidebar.is-open .mobile-sidebar-item {
     opacity: 1;
     transform: none;
-    transition-delay: calc(var(--i, 0) * 60ms + 180ms);
+    transition-delay: calc(var(--i, 0) * 55ms + 150ms);
 }
 
 @media (prefers-reduced-motion: reduce) {

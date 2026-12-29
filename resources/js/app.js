@@ -1,3 +1,9 @@
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
+
+// Scroll halus Lenis (diisi di bawah, null bila reduced motion)
+let lenis = null;
+
 // Preloader: progres halus mengikuti waktu minimum, lalu tirai terangkat
 const loader = document.getElementById('page-loader');
 if (loader) {
@@ -11,7 +17,7 @@ if (loader) {
         const bar = loader.querySelector('.page-loader-bar span');
         const pct = loader.querySelector('.page-loader-pct');
         const startedAt = performance.now();
-        const MIN_MS = 1050;
+        const MIN_MS = 850;
         const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
         let raf = null;
         let loaded = document.readyState === 'complete';
@@ -26,8 +32,9 @@ if (loader) {
             window.setTimeout(() => {
                 loader.classList.add('is-done');
                 document.documentElement.style.overflow = '';
+                lenis?.start();
                 try { sessionStorage.setItem('cb-loaded', '1'); } catch (e) { /* abaikan */ }
-                window.setTimeout(() => loader.remove(), 950);
+                window.setTimeout(() => loader.remove(), 850);
             }, 120);
         };
 
@@ -51,6 +58,22 @@ if (loader) {
     }
 }
 
+// Scroll halus ala Lenis: lerp 0.08 sedikit lebih lambat dari referensi (0.1)
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+    document.documentElement.style.scrollBehavior = 'auto';
+    // Track horizontal (dokumentasi & produk lainnya) sengaja TIDAK diberi
+    // data-lenis-prevent agar wheel vertikal tetap men-scroll halaman;
+    // geser horizontalnya tetap lewat drag, swipe, dan tombol.
+    document.querySelector('#mobile-sidebar nav')?.setAttribute('data-lenis-prevent', '');
+    const rafLoop = (time) => {
+        lenis.raf(time);
+        requestAnimationFrame(rafLoop);
+    };
+    requestAnimationFrame(rafLoop);
+    if (loader && document.contains(loader)) lenis.stop();
+}
+
 // Sidebar mobile
 const sidebar = document.getElementById('mobile-sidebar');
 const sidebarToggle = document.getElementById('nav-toggle');
@@ -64,6 +87,10 @@ const setSidebar = (open) => {
     sidebar.inert = !open;
     sidebarToggle?.setAttribute('aria-expanded', String(open));
     document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (lenis) {
+        if (open) lenis.stop();
+        else if (!document.getElementById('page-loader')) lenis.start();
+    }
 };
 
 sidebarToggle?.addEventListener('click', () => setSidebar(true));
@@ -241,9 +268,9 @@ const smoothScrollTo = (targetY) => {
     const distance = targetY - startY;
     if (Math.abs(distance) < 1) { root.style.scrollBehavior = previousBehavior; return; }
     // Durasi mengikuti jarak: dekat cepat, jauh lebih lambat dan tetap lembut
-    const duration = Math.min(1600, Math.max(650, 650 + Math.abs(distance) * 0.35));
+    const duration = Math.min(1250, Math.max(550, 550 + Math.abs(distance) * 0.28));
     const startTime = performance.now();
-    const ease = (t) => (t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2);
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const step = (now) => {
         const progress = Math.min((now - startTime) / duration, 1);
         window.scrollTo(0, startY + distance * ease(progress));
@@ -268,6 +295,7 @@ document.querySelectorAll('a[href*="#"]').forEach((link) => {
         event.preventDefault();
         const top = target.getBoundingClientRect().top + window.scrollY - 80;
         if (prefersReducedMotion) window.scrollTo(0, top);
+        else if (lenis) lenis.scrollTo(target, { offset: -80, duration: 1.4 });
         else smoothScrollTo(top);
         history.pushState(null, '', url.hash);
     });
@@ -294,7 +322,7 @@ document.addEventListener('click', (event) => {
     event.preventDefault();
     leavingPage = true;
     document.body.classList.add('is-leaving');
-    window.setTimeout(() => { location.href = url.href; }, 280);
+    window.setTimeout(() => { location.href = url.href; }, 220);
 });
 
 // Bayangan header muncul setelah halaman di-scroll
@@ -319,7 +347,7 @@ const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matc
 if (finePointer && !prefersReducedMotion) {
     document.querySelectorAll('.product-card, .tilt-3d').forEach((el) => {
         const isCard = el.classList.contains('product-card');
-        const maxDeg = isCard ? 5 : 3.5;
+        const maxDeg = isCard ? 3.2 : 2.2;
         let raf = null;
         let hovering = false;
         let rect = null;
@@ -327,9 +355,9 @@ if (finePointer && !prefersReducedMotion) {
         let cx = 0; let cy = 0; let cz = 0;
 
         const render = () => {
-            cx += (tx - cx) * 0.12;
-            cy += (ty - cy) * 0.12;
-            cz += (tz - cz) * 0.12;
+            cx += (tx - cx) * 0.09;
+            cy += (ty - cy) * 0.09;
+            cz += (tz - cz) * 0.09;
             const settled = Math.abs(tx - cx) < 0.01 && Math.abs(ty - cy) < 0.01 && Math.abs(tz - cz) < 0.05;
             if (settled && !hovering) {
                 el.style.transform = '';
@@ -356,7 +384,7 @@ if (finePointer && !prefersReducedMotion) {
         el.addEventListener('pointerenter', () => {
             hovering = true;
             rect = el.getBoundingClientRect();
-            tz = isCard ? -5 : -2;
+            tz = isCard ? -3 : -1.5;
             kick();
         });
         el.addEventListener('pointermove', (event) => {
