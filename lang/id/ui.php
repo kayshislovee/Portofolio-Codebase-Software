@@ -86,7 +86,7 @@ return [
         'tagline' => 'Solusi produk digital untuk bisnis Anda.',
     ],
     'detail' => [
-        'back' => 'Kembali ke Home',
+        'back' => 'Kembali ke Daftar Produk',
         'order' => 'Pesan Produk',
         'visit' => 'Kunjungi Website',
         'demo' => 'Lihat Demo',

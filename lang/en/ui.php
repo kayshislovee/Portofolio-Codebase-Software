@@ -86,7 +86,7 @@ return [
         'tagline' => 'Digital product solutions for your business.',
     ],
     'detail' => [
-        'back' => 'Back to Home',
+        'back' => 'Back to Products',
         'order' => 'Order Product',
         'visit' => 'Visit Website',
         'demo' => 'View Demo',
