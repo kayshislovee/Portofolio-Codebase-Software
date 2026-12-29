@@ -48,7 +48,6 @@ class DatabaseSeeder extends Seeder
         'images/hantugo/rewardhantugo.webp',
     ],
 
-    'video_url' => null,
 
     'features' => [
         'Eksplorasi hantu menggunakan AR dan Radar GPS',
@@ -99,7 +98,6 @@ class DatabaseSeeder extends Seeder
         'images/learn hiragana/hiaragana6.webp',
     ],
 
-    'video_url' => null,
 
     'features' => [
         'Pembelajaran huruf Hiragana dan Katakana',
@@ -150,7 +148,6 @@ class DatabaseSeeder extends Seeder
         'images/melajah/melajahlatihan.webp',
     ],
 
-    'video_url' => null,
 
     'features' => [
         'Modul latihan menulis Aksara Bali langsung pada layar ponsel',
@@ -200,7 +197,6 @@ class DatabaseSeeder extends Seeder
         'images/trisandhya/trisandhya5.webp',
     ],
 
-    'video_url' => null,
 
     'features' => [
         'Audio pelantunan doa Trisandya',
@@ -256,7 +252,6 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
         'images/absenyuk/absenyuk5.webp',
     ],
 
-    'video_url' => null,
 
     'features' => [
         'Sistem absensi karyawan digital',
@@ -308,7 +303,6 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
         'images/natyahotel/natya7.webp',
     ],
 
-    'video_url' => null,
 
     'features' => [
         'Registrasi dan autentikasi akun anggota',
@@ -385,7 +379,6 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                     'images/cococlub/coco6.webp',
                     'images/cococlub/coco7.webp',
                 ],
-                'video_url' => null,
                 'features' => [
                     'Profil member dengan status keanggotaan aktif',
                     'Barcode dan QR Code member yang berubah otomatis setiap 2 menit demi keamanan',
@@ -428,7 +421,6 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                     'images/ljksite/ljk5.webp',
                     'images/ljksite/ljk6.webp',
                 ],
-                'video_url' => null,
                 'features' => [
                     'Login aman dengan username dan password atau akun Google',
                     'Dashboard kerja real-time dengan jam digital dan jadwal presensi harian',
@@ -469,7 +461,6 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                     'images/lokanusantara/loka4.webp',
                     'images/lokanusantara/loka5.webp',
                 ],
-                'video_url' => null,
                 'features' => [
                     'Story Trail: rute perjalanan bertema lengkap dengan kisah tiap pemberhentian',
                     'Panduan audio dengan pilihan kecepatan lambat, normal, dan cepat',
@@ -510,7 +501,6 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                     'images/morsecode/morse4.webp',
                     'images/morsecode/morse5.webp',
                 ],
-                'video_url' => null,
                 'features' => [
                     'Penerjemah dua arah: teks ke Morse dan Morse ke teks',
                     'Pemutaran sinyal dengan kecepatan yang dapat diatur (WPM)',
@@ -553,7 +543,6 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                     'images/sangahospital/sanga6.webp',
                     'images/sangahospital/sanga7.webp',
                 ],
-                'video_url' => null,
                 'features' => [
                     'Beranda dengan menu cepat: properti, kamar, layanan, restoran, penawaran, dan galeri',
                     'Katalog properti dan villa dengan fasilitas private pool dan internet cepat',
@@ -593,7 +582,6 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                     'images/satuabali/satuabali3.webp',
                     'images/satuabali/satuabali4.webp',
                 ],
-                'video_url' => null,
                 'features' => [
                     'Koleksi 12 satua dalam kategori fabel, dongeng, dan legenda',
                     'Pilihan bahasa cerita dan aplikasi: Indonesia atau Bali',
@@ -633,7 +621,6 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                     'images/tarot/tarot3.webp',
                     'images/tarot/tarot4.webp',
                 ],
-                'video_url' => null,
                 'features' => [
                     'Berbagai jenis pembacaan: Daily Card, Past-Present-Future, Relationship, dan Crossroads',
                     'Pemilihan kartu interaktif dengan swipe dan opsi acak ulang',
@@ -673,7 +660,6 @@ Dari sisi keamanan dan pengelolaan data, AbsenYuk mengutamakan sistem verifikasi
                     'images/tekatekisilang/tekateki3.webp',
                     'images/tekatekisilang/tekateki4.webp',
                 ],
-                'video_url' => null,
                 'features' => [
                     'Banyak kategori tema: budaya, kuliner, sejarah, jadul 90-an, sepak bola, dan pengetahuan umum',
                     'Total 48 level dengan petunjuk mendatar dan menurun',

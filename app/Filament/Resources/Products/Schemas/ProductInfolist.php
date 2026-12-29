@@ -72,8 +72,6 @@ class ProductInfolist
                     ->placeholder('-'),
                 TextEntry::make('demo_url')
                     ->placeholder('-'),
-                TextEntry::make('video_url')
-                    ->placeholder('-'),
                 TextEntry::make('created_at')
                     ->dateTime()
                     ->placeholder('-'),

@@ -72,6 +72,12 @@
                             {{ ui('detail.order') }}
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
                         </a>
+                        @if ($product->website_url && in_array('web', $product->platforms ?? [], true))
+                            <a href="{{ $product->website_url }}" target="_blank" rel="noopener" class="btn btn-dark w-full">
+                                {{ ui('detail.visit') }}
+                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".7" fill="currentColor"/><circle cx="9" cy="6.5" r=".7" fill="currentColor"/></svg>
+                            </a>
+                        @endif
                         @break
 
                     @case(\App\Models\Product::CTA_VISIT)
@@ -169,7 +175,8 @@
             <p class="mt-6 text-xs text-slate-400">{{ ui('detail.docs_hint') }}</p>
 
             @php
-                $frames = [['label' => ui('detail.video_demo'), 'image' => null, 'video' => $product->video_url]];
+                // Hanya gambar dokumentasi (screenshot) — tanpa frame demo video/placeholder
+                $frames = [];
                 foreach (array_slice($shots, 0, 6) as $i => $shot) {
                     $frames[] = [
                         'label' => $i < 2
@@ -178,30 +185,14 @@
                         'image' => $shot,
                     ];
                 }
-                // Minimal enam frame supaya geser ke samping terasa
-                while (count($frames) < 6) {
-                    $frames[] = ['label' => ui('detail.photo', ['n' => count($frames)]), 'image' => null];
-                }
             @endphp
 
+            @if ($frames)
             <div class="relative mt-4">
                 <div id="doc-track" class="doc-track gap-4 pb-2">
                 @foreach ($frames as $index => $frame)
                     <figure class="doc-slide doc-frame reveal snap-start" style="--reveal-delay: {{ ($index % 4) * 60 }}ms">
-                        @if (!empty($frame['video']))
-                            <div class="h-full w-full">
-                                <iframe src="{{ $frame['video'] }}" class="h-full w-full" allowfullscreen loading="lazy"></iframe>
-                            </div>
-                        @elseif ($frame['image'])
-                            <img src="{{ asset($frame['image']) }}" alt="{{ $frame['label'] }}">
-                        @else
-                            <div class="flex h-full w-full items-center justify-center bg-slate-50 text-slate-300">
-                                <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M4 6.5A1.5 1.5 0 015.5 5h2l1.2-1.5h6.6L16.5 5h2A1.5 1.5 0 0120 6.5v11a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5v-11z"/>
-                                    <circle cx="12" cy="12" r="3.5"/>
-                                </svg>
-                            </div>
-                        @endif
+                        <img src="{{ asset($frame['image']) }}" alt="{{ $frame['label'] }}">
                     </figure>
                 @endforeach
                 </div>
@@ -215,6 +206,7 @@
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
                 </button>
             </div>
+            @endif
         </div>
     </section>
 

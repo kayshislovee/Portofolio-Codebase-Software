@@ -57,7 +57,6 @@ class ProductForm
                 TextInput::make('play_store_url')->url(),
                 TextInput::make('website_url')->url(),
                 TextInput::make('demo_url')->url(),
-                TextInput::make('video_url')->url(),
                 FileUpload::make('image')
                     ->image()
                     ->disk('public_root')

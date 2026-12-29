@@ -14,7 +14,7 @@ class Product extends Model
         'slug', 'name', 'name_en', 'category', 'genre', 'short_description', 'short_description_en', 'description', 'description_en',
         'price', 'platforms', 'status', 'website_url', 'demo_url',
         'app_store_url', 'play_store_url', 'image', 'gallery', 'features', 'features_en',
-        'video_url', 'screenshots', 'feature_icons', 'technologies',
+        'screenshots', 'feature_icons', 'technologies',
     ];
 
     protected $casts = [
@@ -128,12 +128,6 @@ class Product extends Model
     {
         $platforms = $this->platforms ?? [];
         $isApp = array_intersect($platforms, ['android', 'ios']) !== [];
-        $isWebOnly = in_array('web', $platforms, true) && ! $isApp;
-
-        // Produk web murni yang punya situs -> arahkan ke situsnya.
-        if ($isWebOnly && $this->website_url) {
-            return self::CTA_VISIT;
-        }
 
         if ($this->is_available) {
             return self::CTA_ORDER;

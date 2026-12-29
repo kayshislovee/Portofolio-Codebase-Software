@@ -1,28 +1,53 @@
-// Preloader singkat pada kunjungan pertama (per sesi)
+// Preloader: progres halus mengikuti waktu minimum, lalu tirai terangkat
 const loader = document.getElementById('page-loader');
 if (loader) {
     let seen = false;
     try { seen = sessionStorage.getItem('cb-loaded') === '1'; } catch (e) { /* abaikan */ }
-    if (seen) {
+    const loaderReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (seen || loaderReduced) {
         loader.remove();
     } else {
+        const bar = loader.querySelector('.page-loader-bar span');
+        const pct = loader.querySelector('.page-loader-pct');
         const startedAt = performance.now();
-        let hiding = false;
-        const hideLoader = () => {
-            if (hiding) return;
-            hiding = true;
-            const elapsed = performance.now() - startedAt;
+        const MIN_MS = 1050;
+        const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+        let raf = null;
+        let loaded = document.readyState === 'complete';
+        let finished = false;
+
+        const finish = () => {
+            if (finished) return;
+            finished = true;
+            if (raf !== null) cancelAnimationFrame(raf);
+            if (bar) bar.style.width = '100%';
+            if (pct) pct.textContent = '100%';
             window.setTimeout(() => {
                 loader.classList.add('is-done');
                 document.documentElement.style.overflow = '';
                 try { sessionStorage.setItem('cb-loaded', '1'); } catch (e) { /* abaikan */ }
-                window.setTimeout(() => loader.remove(), 500);
-            }, Math.max(0, 650 - elapsed));
+                window.setTimeout(() => loader.remove(), 950);
+            }, 120);
         };
+
+        const render = (now) => {
+            const elapsed = now - startedAt;
+            const t = Math.min(elapsed / MIN_MS, 1);
+            const value = 6 + 82 * easeOutCubic(t);
+            if (bar) bar.style.width = value.toFixed(1) + '%';
+            if (pct) pct.textContent = Math.round(value) + '%';
+            if (loaded && t >= 1) {
+                finish();
+                return;
+            }
+            raf = requestAnimationFrame(render);
+        };
+
         document.documentElement.style.overflow = 'hidden';
-        if (document.readyState === 'complete') hideLoader();
-        else window.addEventListener('load', hideLoader, { once: true });
-        window.setTimeout(hideLoader, 2200); // jaring pengaman
+        raf = requestAnimationFrame(render);
+        if (!loaded) window.addEventListener('load', () => { loaded = true; }, { once: true });
+        window.setTimeout(() => { loaded = true; }, 2000); // batas maksimal
     }
 }
 
@@ -60,7 +85,7 @@ if (revealTargets.length) {
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+        }, { threshold: [0, 0.12], rootMargin: '0px 0px -8% 0px' });
 
         revealTargets.forEach((el) => observer.observe(el));
     } else {
@@ -182,8 +207,11 @@ const stopSmoothScroll = () => {
     }
 };
 ['wheel', 'touchstart'].forEach((ev) => window.addEventListener(ev, stopSmoothScroll, { passive: true }));
+window.addEventListener('keydown', (event) => {
+    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(event.key)) stopSmoothScroll();
+}, { passive: true });
 
-const smoothScrollTo = (targetY, duration = 950) => {
+const smoothScrollTo = (targetY) => {
     stopSmoothScroll();
     const root = document.documentElement;
     const previousBehavior = root.style.scrollBehavior;
@@ -191,8 +219,10 @@ const smoothScrollTo = (targetY, duration = 950) => {
     const startY = window.scrollY;
     const distance = targetY - startY;
     if (Math.abs(distance) < 1) { root.style.scrollBehavior = previousBehavior; return; }
+    // Durasi mengikuti jarak: dekat cepat, jauh lebih lambat dan tetap lembut
+    const duration = Math.min(1600, Math.max(650, 650 + Math.abs(distance) * 0.35));
     const startTime = performance.now();
-    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const ease = (t) => (t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2);
     const step = (now) => {
         const progress = Math.min((now - startTime) / duration, 1);
         window.scrollTo(0, startY + distance * ease(progress));
@@ -243,5 +273,82 @@ document.addEventListener('click', (event) => {
     event.preventDefault();
     leavingPage = true;
     document.body.classList.add('is-leaving');
-    window.setTimeout(() => { location.href = url.href; }, 240);
+    window.setTimeout(() => { location.href = url.href; }, 280);
 });
+
+// Bayangan header muncul setelah halaman di-scroll
+const siteHeader = document.querySelector('.site-header');
+if (siteHeader) {
+    let ticking = false;
+    const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            siteHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+            ticking = false;
+        });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+}
+
+// Tilt 3D mengikuti kursor dengan interpolasi (lerp) agar benar-benar halus.
+// Hanya untuk mouse (hover) dan dimatikan bila pengguna memilih reduced motion.
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+if (finePointer && !prefersReducedMotion) {
+    document.querySelectorAll('.product-card, .tilt-3d').forEach((el) => {
+        const isCard = el.classList.contains('product-card');
+        const maxDeg = isCard ? 5 : 3.5;
+        let raf = null;
+        let hovering = false;
+        let rect = null;
+        let tx = 0; let ty = 0; let tz = 0;
+        let cx = 0; let cy = 0; let cz = 0;
+
+        const render = () => {
+            cx += (tx - cx) * 0.12;
+            cy += (ty - cy) * 0.12;
+            cz += (tz - cz) * 0.12;
+            const settled = Math.abs(tx - cx) < 0.01 && Math.abs(ty - cy) < 0.01 && Math.abs(tz - cz) < 0.05;
+            if (settled && !hovering) {
+                el.style.transform = '';
+                el.style.removeProperty('--px');
+                el.style.removeProperty('--py');
+                el.classList.remove('is-tilting');
+                raf = null;
+                return;
+            }
+            el.style.transform = `perspective(1000px) translateY(${cz.toFixed(2)}px) rotateX(${(-cy * maxDeg).toFixed(3)}deg) rotateY(${(cx * maxDeg).toFixed(3)}deg)`;
+            if (isCard) {
+                el.style.setProperty('--px', cx.toFixed(3));
+                el.style.setProperty('--py', cy.toFixed(3));
+            }
+            raf = requestAnimationFrame(render);
+        };
+        const kick = () => {
+            if (raf === null) {
+                el.classList.add('is-tilting');
+                raf = requestAnimationFrame(render);
+            }
+        };
+
+        el.addEventListener('pointerenter', () => {
+            hovering = true;
+            rect = el.getBoundingClientRect();
+            tz = isCard ? -5 : -2;
+            kick();
+        });
+        el.addEventListener('pointermove', (event) => {
+            if (event.pointerType !== 'mouse' || !rect) return;
+            tx = (event.clientX - rect.left) / rect.width - 0.5;
+            ty = (event.clientY - rect.top) / rect.height - 0.5;
+            kick();
+        });
+        el.addEventListener('pointerleave', () => {
+            hovering = false;
+            tx = 0; ty = 0; tz = 0;
+            rect = null;
+            kick();
+        });
+    });
+}

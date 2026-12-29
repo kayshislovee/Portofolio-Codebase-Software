@@ -22,7 +22,6 @@
 /* Topbar */
 .fi-topbar {
     background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(8px);
     border-bottom: 1px solid #e5e7eb;
 }
 

@@ -9,6 +9,7 @@
     <script>
         try { if (sessionStorage.getItem('cb-loaded') === '1') document.documentElement.classList.add('loader-skip'); } catch (e) {}
     </script>
+    <noscript><style>#page-loader{display:none!important}.reveal{opacity:1!important}</style></noscript>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-white font-sans text-ink antialiased">
@@ -16,6 +17,7 @@
         <div class="page-loader-inner">
             <img src="{{ asset('images/logoCodebase.png') }}" alt="" class="page-loader-logo">
             <div class="page-loader-bar"><span></span></div>
+            <div class="page-loader-pct">0%</div>
         </div>
     </div>
 
