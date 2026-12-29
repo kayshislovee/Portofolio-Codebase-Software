@@ -1,6 +1,6 @@
 {{-- Tombol unduh App Store / Google Play. Satu link = badge memanjang. --}}
 @php $compact = $compact ?? false; @endphp
-<div class="{{ $compact ? 'flex flex-col gap-1.5 sm:flex-row sm:gap-2' : 'flex gap-2' }}">
+<div class="store-badges {{ $compact ? 'flex flex-col gap-1.5 sm:flex-row sm:gap-2' : 'flex gap-2' }}">
     @if ($product->app_store_url)
         <a href="{{ $product->app_store_url }}" target="_blank" rel="noopener"
            aria-label="Download di App Store"

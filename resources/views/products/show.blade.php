@@ -252,15 +252,20 @@
                                     </h3>
                                     <p class="mt-1 line-clamp-2 min-h-[2rem] text-xs text-slate-600 sm:min-h-[2.5rem] sm:text-sm">{{ $other->localized_short_description }}</p>
                                     <p class="mt-1 truncate text-xs text-slate-400">{{ ui('card.platform') }}: {{ implode(' · ', $other->platform_labels) }}</p>
-                                    <p class="mt-3 mb-3 flex items-center gap-1.5 font-bold text-ink">
+                                    <p class="mt-3 flex items-center gap-1.5 font-bold text-ink">
                                         <svg class="h-4 w-4 shrink-0 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V4h7l10 8z"/><circle cx="7.5" cy="7.5" r="1"/></svg>
                                         {{ $other->formatted_price }}
                                     </p>
-                                    <a href="{{ route('products.show', $other) }}"
-                                       class="btn btn-outline relative z-10 mt-auto w-full justify-center !px-2 !py-1.5 !text-xs sm:!px-5 sm:!py-2.5 sm:!text-sm">
-                                        {{ ui('card.view') }}
-                                        <svg class="h-3 w-3 sm:h-4 sm:w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-                                    </a>
+                                    <div class="mt-auto pt-3">
+                                        <a href="{{ route('products.show', $other) }}"
+                                           class="btn btn-outline relative z-10 w-full justify-center !px-2 !py-1.5 !text-xs sm:!px-5 sm:!py-2.5 sm:!text-sm">
+                                            {{ ui('card.view') }}
+                                            <svg class="h-3 w-3 sm:h-4 sm:w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                                        </a>
+                                        <div class="mt-2.5">
+                                            @include('partials.store-badges', ['product' => $other, 'compact' => true])
+                                        </div>
+                                    </div>
                                 </div>
                             </article>
                         @endforeach

@@ -209,11 +209,14 @@ body.is-leaving main {
 }
 .doc-track::-webkit-scrollbar { display: none; }
 .doc-track.is-dragging { cursor: grabbing; scroll-behavior: auto; }
-.doc-track img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Hanya gambar dokumentasi yang contain penuh; gambar kartu lain pakai class-nya sendiri */
+#doc-track img { display: block; width: 100%; height: 100%; object-fit: contain; }
 /* Baris produk lainnya: kartu sama tinggi sebaris */
 #other-track { align-items: stretch; }
 /* Seluruh kartu bisa diklik lewat stretched-link; tombol tetap di atasnya (z-10) */
 .stretched-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+/* Badge unduhan di kartu produk lainnya harus di atas overlay stretched-link */
+#other-track .store-badges a { position: relative; z-index: 10; }
 
 .gallery-thumb { transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; }
 .gallery-thumb:hover { transform: translateY(-2px); border-color: #93c5fd; }
